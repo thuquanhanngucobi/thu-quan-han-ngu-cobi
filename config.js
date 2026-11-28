@@ -57,7 +57,8 @@ const COBI_DATA = {
     title: "Tàng Thư Các",
     hanzi: "藏书阁",
     modules: [
-      
+  
+      {
         id: "ttc-vocab", name: "Biển Từ Mênh Mông", desc: "Từ vựng · Chủ đề · Ví dụ", icon: "词",
         subModules: [
           { id: "ttc-v1", name: "Thẻ lật Flashcard", path: "./tang-thu-cac/tu-vung/flashcard.html" },
