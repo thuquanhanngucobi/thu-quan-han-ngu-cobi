@@ -61,8 +61,9 @@ const COBI_DATA = {
       {
         id: "ttc-vocab", name: "Biển Từ Mênh Mông", desc: "Từ vựng · Chủ đề · Ví dụ", icon: "词",
         subModules: [
-          { id: "ttc-v1", name: "1. Thẻ lật Flashcard", path: "./tang-thu-cac/tu-vung/flashcard.html" },
-          { id: "ttc-v2", name: "2. Danh sách từ vựng", path: "./tang-thu-cac/tu-vung/danh-sach.html" }
+          { id: "ttc-v1", name: "Thẻ lật Flashcard", path: "./tang-thu-cac/tu-vung/flashcard.html" },
+          { id: "ttc-v2", name: "Danh sách từ vựng", path: "./tang-thu-cac/tu-vung/danh-sach.html" },
+          { id: "ttc-v3", name: "Bắn Máy Bay", path: "./tang-thu-cac/tu-vung/may-bay.html" }
         ]
       },
       {
@@ -89,22 +90,13 @@ const COBI_DATA = {
     hanzi: "游乐园",
     modules: [
       {
-        id: "dlh-dts", name: "Độc Tu Thất", desc: "Bài tập · Game cá nhân · Tự luyện", icon: "独",
+        id: "dlh-dts", name: "Độc Tu Thất", desc: "Tự Luyện", icon: "独",
         subModules: [
-          {
-            id: "dlh-bt", name: "Lạc Tĩnh Hiên",
-            subModules: [
-              { id: "dlh-bt-1", name: "Luyện Âm Tĩnh Thất", path: "./cobi-dulactrangvien/LUYENDOC.html" },
-               { id: "dlh-bt-2", name: "Luyện Bút Tĩnh Thất", path: "./cobi-dulactrangvien/LUYENVIET.html" }
-              // Thêm dạng bài tập mới ở đây, ví dụ:
-              // { id: "dlh-bt-2", name: "Tên dạng bài", path: "./cobi-dulactrangvien/baitap/xxx.html" },
-            ]
-          },
-          {
-            id: "dlh-game", name: "2. Game",
-            subModules: [
-              { id: "dlh-game-1", name: "Bắn Máy Bay", path: "./cobi-dulactrangvien/doctuthat/may-bay.html" },
-               { id: "dlh-game-2", name: "Một Ngày Của Tôi", path: "./cobi-dulactrangvien/doctuthat/gametime.html" }
+        
+              { id: "dlh-dts-1", name: "Luyện Âm Tĩnh Thất", path: "./cobi-dulactrangvien/LUYENDOC.html" },
+               { id: "dlh-dts-2", name: "Luyện Bút Tĩnh Thất", path: "./cobi-dulactrangvien/LUYENVIET.html" },
+         
+              { id: "dlh-dts-3", name: "Tu Luyện Tĩnh Thất", path: "./cobi-dulactrangvien/TEST.html" }
               // Thêm game mới ở đây, ví dụ:
               // { id: "dlh-game-2", name: "Tên game", path: "./cobi-dulactrangvien/game/xxx.html" },
             ]
@@ -112,12 +104,13 @@ const COBI_DATA = {
         ]
       },
       {
-        id: "dlh-tt", name: "Tỉ Thí Đài", desc: "Game thi đua · Cùng lớp", icon: "擂",
+        id: "dlh-tt", name: "Tỉ Thí Đài", desc: "Game thi đua", icon: "擂",
         subModules: [
           { id: "dlh-tt-1", name: "Khu Phố CoBi", path: "./cobi-dulactrangvien/tithidai/bai9-ptgt.html" },
           { id: "dlh-tt-2", name: "Cây Gia Đình", path: "./cobi-dulactrangvien/tithidai/bai10-family.html" },
            { id: "dlh-tt-4", name: "Giảng Đường CoBi", path: "./cobi-dulactrangvien/tithidai/giangduong.html" },
-          { id: "dlh-tt-3", name: "Xin Chào Thư Chủ", path: "./cobi-dulactrangvien/tithidai/thuquan/index.html" } 
+          { id: "dlh-tt-3", name: "Xin Chào Thư Chủ", path: "./cobi-dulactrangvien/tithidai/thuquan/index.html" },
+           { id: "dlh-tt-5", name: "Một Ngày Của Tôi", path: "./cobi-dulactrangvien/tithidai/gametime.html" }
           // Thêm game tỉ thí mới ở đây
         ]
       }
