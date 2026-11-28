@@ -95,12 +95,11 @@ const COBI_DATA = {
         
               { id: "dlh-dts-1", name: "Luyện Âm Tĩnh Thất", path: "./cobi-dulactrangvien/LUYENDOC.html" },
                { id: "dlh-dts-2", name: "Luyện Bút Tĩnh Thất", path: "./cobi-dulactrangvien/LUYENVIET.html" },
+         
               { id: "dlh-dts-3", name: "Tu Luyện Tĩnh Thất", path: "./cobi-dulactrangvien/TULUYEN.html" }
               // Thêm game mới ở đây, ví dụ:
               // { id: "dlh-game-2", name: "Tên game", path: "./cobi-dulactrangvien/game/xxx.html" },
             ]
-          }
-        ]
       },
       {
         id: "dlh-tt", name: "Tỉ Thí Đài", desc: "Game thi đua", icon: "擂",
