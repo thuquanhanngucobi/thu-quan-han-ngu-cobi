@@ -16,7 +16,7 @@
    (id lấy từ config.js, ví dụ id: "ttc-vocab")
    --------------------------------------------------------------------- */
 const COBI_ACCESS = {
-  publicIds: ['ttc-vocab', 'ttc-v1', 'ttc-v2']   // Biển Từ Mênh Mông + 2 mục con
+  publicIds: ['ttc-vocab', 'ttc-v1', 'ttc-v2', 'ttc-v3']   // Biển Từ Mênh Mông + 2 mục con
 };
 
 /* ---------------------------------------------------------------------
