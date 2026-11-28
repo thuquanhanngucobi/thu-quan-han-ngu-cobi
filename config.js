@@ -61,8 +61,8 @@ const COBI_DATA = {
       {
         id: "ttc-vocab", name: "Biển Từ Mênh Mông", desc: "Từ vựng · Chủ đề · Ví dụ", icon: "词",
         subModules: [
-          { id: "ttc-v2", name: "Danh sách từ vựng", path: "./tang-thu-cac/tu-vung/danh-sach.html" },
-          { id: "ttc-v1", name: "Thẻ lật Flashcard", path: "./tang-thu-cac/tu-vung/flashcard.html" },
+          { id: "ttc-v1", name: "Danh sách từ vựng", path: "./tang-thu-cac/tu-vung/danh-sach.html" },
+          { id: "ttc-v2", name: "Thẻ lật Flashcard", path: "./tang-thu-cac/tu-vung/flashcard.html" },
           { id: "ttc-v3", name: "Bắn Máy Bay", path: "./tang-thu-cac/tu-vung/may-bay.html" }
         ]
       },
