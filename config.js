@@ -80,7 +80,7 @@ const COBI_DATA = {
         id: "ttc-skill", name: "Bí Kíp Luyện Công", desc: "Bài giảng · Hán tự · Kỹ năng nền tảng", icon: "功",
         subModules: [
           { id: "ttc-l1", name: "Thư Tịch I", path: "./tang-thu-cac/bai-giang/THUTICH1.html" },
-          { id: "ttc-l2", name: "Thư Tịch II", path: "./tang-thu-cac/bai-giang/quyen1/intro2.html" }
+          { id: "ttc-l2", name: "Thư Tịch II", path: "./tang-thu-cac/bai-giang/quyen1/THUTICH2.html" }
         ]
       }
     ]
