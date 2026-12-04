@@ -63,7 +63,9 @@ const COBI_DATA = {
         subModules: [
           { id: "ttc-v1", name: "Danh sách từ vựng", path: "./tang-thu-cac/tu-vung/danh-sach.html" },
           { id: "ttc-v2", name: "Thẻ lật Flashcard", path: "./tang-thu-cac/tu-vung/flashcard.html" },
-          { id: "ttc-v3", name: "Bắn Máy Bay", path: "./tang-thu-cac/tu-vung/may-bay.html" }
+          { id: "ttc-v3", name: "Bắn Máy Bay", path: "./tang-thu-cac/tu-vung/may-bay.html" },
+          { id: "ttc-v4", name: "Tích Từ Tĩnh Thất", path: "./tang-thu-cac/tu-vung/TICHTUTINHTHAT.html" }
+           
         ]
       },
       {
