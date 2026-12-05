@@ -90,17 +90,25 @@ document.addEventListener('DOMContentLoaded', () => {
   function openSidebar()  { sidebar.classList.add('open');    backdrop.classList.add('show'); }
   function closeSidebar() { sidebar.classList.remove('open'); backdrop.classList.remove('show'); }
 
+  /* Đổi trang trong khung mà KHÔNG thêm lịch sử riêng cho khung,
+     để nút Back của trình duyệt chỉ đi theo địa chỉ .../#/... */
+  function loadFrame(url) {
+    try { iframe.contentWindow.location.replace(new URL(url, location.href).href); }
+    catch (e) { iframe.src = url; }
+  }
+
   function setActiveNav(key) {
     navBtns.forEach(b => b.classList.toggle('active', b.dataset.target === key));
   }
 
-  function goHome() {
+  function goHome(replace) {
     setActiveNav('home');
     shell.classList.remove('has-sidebar');
     shell.classList.add('is-home');
     closeSidebar();
     current = { type: 'home', entry: null };
-    iframe.src = 'home.html?v=5';
+    setHash('#/', replace === true);
+    loadFrame('home.html?v=5');
   }
 
   function clearActive() {
@@ -113,8 +121,55 @@ document.addEventListener('DOMContentLoaded', () => {
     entry.arrow.style.transform = on ? 'rotate(180deg)' : 'rotate(0deg)';
   }
 
+  /* ---- Địa chỉ riêng cho từng mục: .../#/tang-thu-cac/flashcard ---- */
+  const slugCache = {};
+  function slugify(t) {
+    return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  // Tạo bảng id <-> slug cho một phân khu (slug tự đặt trong COBI_SLUGS, không có thì lấy từ tên menu)
+  function slugsOf(key) {
+    if (slugCache[key]) return slugCache[key];
+    const custom = (typeof COBI_SLUGS !== 'undefined' && COBI_SLUGS) || {};
+    const byId = {}, bySlug = {};
+    (function walk(list) {
+      (list || []).forEach(m => {
+        let s = slugify(custom[m.id] || m.name || m.id) || slugify(m.id);
+        if (bySlug[s] && bySlug[s] !== m.id) s = s + '-' + slugify(m.id);
+        if (!(m.id in byId)) { byId[m.id] = s; bySlug[s] = m.id; }
+        walk(m.subModules);
+      });
+    })((COBI_DATA[key] || {}).modules);
+    return (slugCache[key] = { byId: byId, bySlug: bySlug });
+  }
+
+  let lastHash = location.hash;
+  function setHash(h, replace) {
+    if (location.hash === h || (h === '#/' && !location.hash)) { lastHash = location.hash; return; }
+    lastHash = h;
+    if (replace) history.replaceState(null, '', h); else location.hash = h;
+  }
+
+  // Đọc địa chỉ hiện tại rồi mở đúng mục. Trả về false nếu địa chỉ không hợp lệ.
+  function route(replace) {
+    const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (!parts.length) { goHome(replace); return true; }
+    const key = parts[0];
+    if (!COBI_DATA[key]) return false;
+    const id = parts[1] ? slugsOf(key).bySlug[parts[1]] : null;
+    if (parts[1] && !id) return false;
+    loadSidebar(key, id, replace);
+    return true;
+  }
+
+  window.addEventListener('hashchange', () => {
+    if (location.hash === lastHash) return;     // do chính web đổi địa chỉ, không phải bấm Back/Forward
+    lastHash = location.hash;
+    if (!route(true)) goHome(true);
+  });
+
   /* ---- Dựng thanh bên cho một phân khu (hỗ trợ nhiều cấp lồng nhau) ---- */
-  function loadSidebar(key, targetId) {
+  function loadSidebar(key, targetId, replace) {
     const data = COBI_DATA[key];
     if (!data) return;
 
@@ -141,9 +196,10 @@ document.addEventListener('DOMContentLoaded', () => {
       // xổ tất cả các nhóm cha
       for (let p = entry.parent; p; p = p.parent) setExpanded(p, true);
       current = { type: 'entry', entry: entry };
-      iframe.src = A.can(entry.id)
+      setHash('#/' + key + '/' + slugsOf(key).byId[entry.id], replace === true);
+      loadFrame(A.can(entry.id)
         ? entry.path
-        : 'lock.html?v=5&name=' + encodeURIComponent(entry.title || '');
+        : 'lock.html?v=5&name=' + encodeURIComponent(entry.title || ''));
       if (isMobile()) closeSidebar();
     }
 
@@ -213,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Trang chủ gọi hàm này khi bấm vào một mục trên thẻ */
   window.cobiOpen = (key, id) => loadSidebar(key, id);
 
-  btnHome.onclick = goHome;
+  btnHome.onclick = () => goHome();
 
   navBtns.forEach(btn => {
     btn.onclick = () => {
@@ -230,10 +286,10 @@ document.addEventListener('DOMContentLoaded', () => {
   A.onChange(() => {
     paintUser();
     updateLocks();
-    if (current.type === 'home') { iframe.src = 'home.html?v=5'; }
+    if (current.type === 'home') { loadFrame('home.html?v=5'); }
     else if (current.entry) {
       const en = current.entry;
-      iframe.src = A.can(en.id) ? en.path : 'lock.html?v=5&name=' + encodeURIComponent(en.title || '');
+      loadFrame(A.can(en.id) ? en.path : 'lock.html?v=5&name=' + encodeURIComponent(en.title || ''));
     }
     if (!A.isLoggedIn() && A.lastMessage) { openLogin(A.lastMessage); A.lastMessage = ''; }
   });
@@ -242,6 +298,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('message', (e) => { if (e.data === 'cobi-need-login') openLogin(); });
 
   paintUser();
-  goHome();
+  if (!location.hash || !route(true)) goHome(true);   // mở thẳng mục theo địa chỉ, không có thì về trang chủ
   A.verify();     // kiểm tra lại mã đã lưu với máy chủ (mất mạng thì vẫn giữ đăng nhập)
 });
