@@ -1791,6 +1791,966 @@
      ]
     }
    ]
+  },
+  {
+   "id": "30-bo2",
+   "code": "Đề 3.0 Bộ 2",
+   "level": 2,
+   "version": "3.0",
+   "title": "Đề 3.0 Bộ 2",
+   "durationMin": 55,
+   "pointsPerQuestion": 1,
+   "passScore": 36,
+   "showAnswers": true,
+   "sections": [
+    {
+     "id": "listening",
+     "title": "一、听力",
+     "subtitle": "Nghe",
+     "audio": "30-bo2.mp3",
+     "parts": [
+      {
+       "title": "第一部分",
+       "range": "第 1–5 题",
+       "type": "choice",
+       "instruction": "Nghe và chọn bức ảnh phù hợp (A, B hoặc C).",
+       "questions": [
+        {
+         "n": 1,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "image": "30-bo2-l01_a.jpg"
+          },
+          {
+           "key": "B",
+           "image": "30-bo2-l01_b.jpg"
+          },
+          {
+           "key": "C",
+           "image": "30-bo2-l01_c.jpg"
+          }
+         ]
+        },
+        {
+         "n": 2,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "image": "30-bo2-l02_a.jpg"
+          },
+          {
+           "key": "B",
+           "image": "30-bo2-l02_b.jpg"
+          },
+          {
+           "key": "C",
+           "image": "30-bo2-l02_c.jpg"
+          }
+         ]
+        },
+        {
+         "n": 3,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "image": "30-bo2-l03_a.jpg"
+          },
+          {
+           "key": "B",
+           "image": "30-bo2-l03_b.jpg"
+          },
+          {
+           "key": "C",
+           "image": "30-bo2-l03_c.jpg"
+          }
+         ]
+        },
+        {
+         "n": 4,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "image": "30-bo2-l04_a.jpg"
+          },
+          {
+           "key": "B",
+           "image": "30-bo2-l04_b.jpg"
+          },
+          {
+           "key": "C",
+           "image": "30-bo2-l04_c.jpg"
+          }
+         ]
+        },
+        {
+         "n": 5,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "image": "30-bo2-l05_a.jpg"
+          },
+          {
+           "key": "B",
+           "image": "30-bo2-l05_b.jpg"
+          },
+          {
+           "key": "C",
+           "image": "30-bo2-l05_c.jpg"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "第二部分",
+       "range": "第 6–10 题",
+       "type": "matching",
+       "instruction": "Nghe hội thoại và chọn bức ảnh phù hợp trong A–F. Ảnh D đã dùng cho ví dụ.",
+       "example": "男：你喜欢什么运动？ 女：我最喜欢踢足球。 → D",
+       "options": [
+        {
+         "key": "A",
+         "image": "30-bo2-l2_a.jpg"
+        },
+        {
+         "key": "B",
+         "image": "30-bo2-l2_b.jpg"
+        },
+        {
+         "key": "C",
+         "image": "30-bo2-l2_c.jpg"
+        },
+        {
+         "key": "D",
+         "image": "30-bo2-l2_d.jpg"
+        },
+        {
+         "key": "E",
+         "image": "30-bo2-l2_e.jpg"
+        },
+        {
+         "key": "F",
+         "image": "30-bo2-l2_f.jpg"
+        }
+       ],
+       "questions": [
+        {
+         "n": 6,
+         "answer": "B"
+        },
+        {
+         "n": 7,
+         "answer": "F"
+        },
+        {
+         "n": 8,
+         "answer": "A"
+        },
+        {
+         "n": 9,
+         "answer": "E"
+        },
+        {
+         "n": 10,
+         "answer": "C"
+        }
+       ]
+      },
+      {
+       "title": "第二部分",
+       "range": "第 11–15 题",
+       "type": "matching",
+       "instruction": "Nghe hội thoại và chọn bức ảnh phù hợp trong A–E.",
+       "options": [
+        {
+         "key": "A",
+         "image": "30-bo2-l2b_a.jpg"
+        },
+        {
+         "key": "B",
+         "image": "30-bo2-l2b_b.jpg"
+        },
+        {
+         "key": "C",
+         "image": "30-bo2-l2b_c.jpg"
+        },
+        {
+         "key": "D",
+         "image": "30-bo2-l2b_d.jpg"
+        },
+        {
+         "key": "E",
+         "image": "30-bo2-l2b_e.jpg"
+        }
+       ],
+       "questions": [
+        {
+         "n": 11,
+         "answer": "D"
+        },
+        {
+         "n": 12,
+         "answer": "B"
+        },
+        {
+         "n": 13,
+         "answer": "C"
+        },
+        {
+         "n": 14,
+         "answer": "A"
+        },
+        {
+         "n": 15,
+         "answer": "E"
+        }
+       ]
+      },
+      {
+       "title": "第三部分",
+       "range": "第 16–25 题",
+       "type": "choice",
+       "instruction": "Nghe hội thoại và câu hỏi, chọn đáp án đúng (A, B hoặc C).",
+       "questions": [
+        {
+         "n": 16,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "text": "书店",
+           "pinyin": "shūdiàn"
+          },
+          {
+           "key": "B",
+           "text": "饭店",
+           "pinyin": "fàndiàn"
+          },
+          {
+           "key": "C",
+           "text": "花店",
+           "pinyin": "huādiàn"
+          }
+         ]
+        },
+        {
+         "n": 17,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "text": "回北京",
+           "pinyin": "huí Běijīng"
+          },
+          {
+           "key": "B",
+           "text": "介绍北京",
+           "pinyin": "jièshào Běijīng"
+          },
+          {
+           "key": "C",
+           "text": "去北京旅游",
+           "pinyin": "qù Běijīng lǚyóu"
+          }
+         ]
+        },
+        {
+         "n": 18,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "买东西",
+           "pinyin": "mǎi dōngxi"
+          },
+          {
+           "key": "B",
+           "text": "找东西",
+           "pinyin": "zhǎo dōngxi"
+          },
+          {
+           "key": "C",
+           "text": "拿东西",
+           "pinyin": "ná dōngxi"
+          }
+         ]
+        },
+        {
+         "n": 19,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "看时间",
+           "pinyin": "kàn shíjiān"
+          },
+          {
+           "key": "B",
+           "text": "看电脑",
+           "pinyin": "kàn diànnǎo"
+          },
+          {
+           "key": "C",
+           "text": "看手机",
+           "pinyin": "kàn shǒujī"
+          }
+         ]
+        },
+        {
+         "n": 20,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "text": "楼外边",
+           "pinyin": "lóu wàibian"
+          },
+          {
+           "key": "B",
+           "text": "楼上边",
+           "pinyin": "lóu shàngbian"
+          },
+          {
+           "key": "C",
+           "text": "楼下边",
+           "pinyin": "lóu xiàbian"
+          }
+         ]
+        },
+        {
+         "n": 21,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "生病了",
+           "pinyin": "shēngbìng le"
+          },
+          {
+           "key": "B",
+           "text": "没药了",
+           "pinyin": "méi yào le"
+          },
+          {
+           "key": "C",
+           "text": "家里有事",
+           "pinyin": "jiā li yǒu shì"
+          }
+         ]
+        },
+        {
+         "n": 22,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "text": "公司",
+           "pinyin": "gōngsī"
+          },
+          {
+           "key": "B",
+           "text": "机场",
+           "pinyin": "jīchǎng"
+          },
+          {
+           "key": "C",
+           "text": "地铁站",
+           "pinyin": "dìtiězhàn"
+          }
+         ]
+        },
+        {
+         "n": 23,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "做饭",
+           "pinyin": "zuò fàn"
+          },
+          {
+           "key": "B",
+           "text": "工作",
+           "pinyin": "gōngzuò"
+          },
+          {
+           "key": "C",
+           "text": "跟孩子玩",
+           "pinyin": "gēn háizi wán"
+          }
+         ]
+        },
+        {
+         "n": 24,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "八点",
+           "pinyin": "bā diǎn"
+          },
+          {
+           "key": "B",
+           "text": "七点五十",
+           "pinyin": "qī diǎn wǔshí"
+          },
+          {
+           "key": "C",
+           "text": "八点十分",
+           "pinyin": "bā diǎn shí fēn"
+          }
+         ]
+        },
+        {
+         "n": 25,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "准备回家",
+           "pinyin": "zhǔnbèi huí jiā"
+          },
+          {
+           "key": "B",
+           "text": "买衣服",
+           "pinyin": "mǎi yīfu"
+          },
+          {
+           "key": "C",
+           "text": "做吃的",
+           "pinyin": "zuò chī de"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reading",
+     "title": "二、阅读",
+     "subtitle": "Đọc",
+     "parts": [
+      {
+       "title": "第一部分",
+       "range": "第 26–30 题",
+       "type": "matching",
+       "instruction": "Chọn bức ảnh phù hợp với câu (A–F). Ảnh D đã dùng cho ví dụ.",
+       "example": "每个星期六，我都去打篮球。 → D",
+       "options": [
+        {
+         "key": "A",
+         "image": "30-bo2-r1_a.jpg"
+        },
+        {
+         "key": "B",
+         "image": "30-bo2-r1_b.jpg"
+        },
+        {
+         "key": "C",
+         "image": "30-bo2-r1_c.jpg"
+        },
+        {
+         "key": "D",
+         "image": "30-bo2-r1_d.jpg"
+        },
+        {
+         "key": "E",
+         "image": "30-bo2-r1_e.jpg"
+        },
+        {
+         "key": "F",
+         "image": "30-bo2-r1_f.jpg"
+        }
+       ],
+       "questions": [
+        {
+         "n": 26,
+         "answer": "E",
+         "prompt": "你怎么了？可以跟我说说吗？",
+         "pinyin": "Nǐ zěnme le? Kěyǐ gēn wǒ shuōshuo ma?"
+        },
+        {
+         "n": 27,
+         "answer": "C",
+         "prompt": "你看，这里是不是写错了？我没看懂。",
+         "pinyin": "Nǐ kàn, zhèlǐ shì bu shì xiěcuò le? Wǒ méi kàndǒng."
+        },
+        {
+         "n": 28,
+         "answer": "F",
+         "prompt": "她喜欢听着歌做运动。",
+         "pinyin": "Tā xǐhuan tīngzhe gē zuò yùndòng."
+        },
+        {
+         "n": 29,
+         "answer": "A",
+         "prompt": "我的游泳是妈妈教的。",
+         "pinyin": "Wǒ de yóuyǒng shì māma jiāo de."
+        },
+        {
+         "n": 30,
+         "answer": "B",
+         "prompt": "别睡那么晚，对身体不好。",
+         "pinyin": "Bié shuì nàme wǎn, duì shēntǐ bù hǎo."
+        }
+       ]
+      },
+      {
+       "title": "第二部分",
+       "range": "第 31–35 题",
+       "type": "matching",
+       "instruction": "Chọn từ thích hợp điền vào chỗ trống (A–F). Từ E đã dùng cho ví dụ.",
+       "example": "我来这里已经三年（ E ）了。",
+       "options": [
+        {
+         "key": "A",
+         "text": "进去",
+         "pinyin": "jìnqù"
+        },
+        {
+         "key": "B",
+         "text": "回去",
+         "pinyin": "huíqù"
+        },
+        {
+         "key": "C",
+         "text": "出来",
+         "pinyin": "chūlái"
+        },
+        {
+         "key": "D",
+         "text": "里面",
+         "pinyin": "lǐmiàn"
+        },
+        {
+         "key": "E",
+         "text": "多",
+         "pinyin": "duō"
+        },
+        {
+         "key": "F",
+         "text": "前面",
+         "pinyin": "qiánmiàn"
+        }
+       ],
+       "questions": [
+        {
+         "n": 31,
+         "answer": "B",
+         "prompt": "喂，我现在有事，一会儿给你打（　　）好吗？",
+         "pinyin": "Wèi, wǒ xiànzài yǒu shì, yíhuìr gěi nǐ dǎ ____ hǎo ma?"
+        },
+        {
+         "n": 32,
+         "answer": "C",
+         "prompt": "她弟弟已经上中学了，我一开始都没认（　　）。",
+         "pinyin": "Tā dìdi yǐjīng shàng zhōngxué le, wǒ yì kāishǐ dōu méi rèn ____."
+        },
+        {
+         "n": 33,
+         "answer": "D",
+         "prompt": "我爱看书，因为书（　　）有很多好玩儿的东西。",
+         "pinyin": "Wǒ ài kàn shū, yīnwèi shū ____ yǒu hěn duō hǎowánr de dōngxi."
+        },
+        {
+         "n": 34,
+         "answer": "A",
+         "prompt": "快（　　）吧，外面太冷了。",
+         "pinyin": "Kuài ____ ba, wàimiàn tài lěng le."
+        },
+        {
+         "n": 35,
+         "answer": "F",
+         "prompt": "开车的时候，看好（　　）的路。",
+         "pinyin": "Kāichē de shíhou, kànhǎo ____ de lù."
+        }
+       ]
+      },
+      {
+       "title": "第三部分",
+       "range": "第 36–40 题",
+       "type": "matching",
+       "instruction": "Chọn câu phù hợp để ghép thành cặp (A–F). Câu E đã dùng cho ví dụ.",
+       "example": "他出去了，一会儿就回来。 → E",
+       "options": [
+        {
+         "key": "A",
+         "text": "你买到回家的机票了吗？",
+         "pinyin": "Nǐ mǎidào huí jiā de jīpiào le ma?"
+        },
+        {
+         "key": "B",
+         "text": "小林画的画儿真漂亮啊！",
+         "pinyin": "Xiǎo Lín huà de huàr zhēn piàoliang a!"
+        },
+        {
+         "key": "C",
+         "text": "我们什么时候再见面啊？",
+         "pinyin": "Wǒmen shénme shíhou zài jiànmiàn a?"
+        },
+        {
+         "key": "D",
+         "text": "我们今晚去KTV唱歌，你也一起去吧。",
+         "pinyin": "Wǒmen jīnwǎn qù KTV chàng gē, nǐ yě yìqǐ qù ba."
+        },
+        {
+         "key": "E",
+         "text": "李老师在哪儿？你看见他了吗？",
+         "pinyin": "Lǐ lǎoshī zài nǎr? Nǐ kànjiàn tā le ma?"
+        },
+        {
+         "key": "F",
+         "text": "站在他右边的那位女士是谁啊？",
+         "pinyin": "Zhàn zài tā yòubian de nà wèi nǚshì shì shéi a?"
+        }
+       ],
+       "questions": [
+        {
+         "n": 36,
+         "answer": "D",
+         "prompt": "我也想去啊，但是明天有考试。",
+         "pinyin": "Wǒ yě xiǎng qù a, dànshì míngtiān yǒu kǎoshì."
+        },
+        {
+         "n": 37,
+         "answer": "B",
+         "prompt": "是啊，比去年画得好多了。",
+         "pinyin": "Shì a, bǐ qùnián huà de hǎoduō le."
+        },
+        {
+         "n": 38,
+         "answer": "C",
+         "prompt": "很快，我一开学就去找你。",
+         "pinyin": "Hěn kuài, wǒ yì kāixué jiù qù zhǎo nǐ."
+        },
+        {
+         "n": 39,
+         "answer": "A",
+         "prompt": "还没，正想着要不要坐火车呢。",
+         "pinyin": "Hái méi, zhèng xiǎngzhe yào bu yào zuò huǒchē ne."
+        },
+        {
+         "n": 40,
+         "answer": "F",
+         "prompt": "我也不认识，可能是他妻子吧。",
+         "pinyin": "Wǒ yě bú rènshi, kěnéng shì tā qīzi ba."
+        }
+       ]
+      },
+      {
+       "title": "第三部分",
+       "range": "第 41–45 题",
+       "type": "matching",
+       "instruction": "Chọn câu phù hợp để ghép thành cặp (A–E).",
+       "options": [
+        {
+         "key": "A",
+         "text": "这苹果怎么卖啊？",
+         "pinyin": "Zhè píngguǒ zěnme mài a?"
+        },
+        {
+         "key": "B",
+         "text": "请进，你找我有什么事？",
+         "pinyin": "Qǐng jìn, nǐ zhǎo wǒ yǒu shénme shì?"
+        },
+        {
+         "key": "C",
+         "text": "怎么没见你用新书包啊？",
+         "pinyin": "Zěnme méi jiàn nǐ yòng xīn shūbāo a?"
+        },
+        {
+         "key": "D",
+         "text": "您来杯咖啡还是奶茶？",
+         "pinyin": "Nín lái bēi kāfēi háishi nǎichá?"
+        },
+        {
+         "key": "E",
+         "text": "自己的事情自己做。",
+         "pinyin": "Zìjǐ de shìqing zìjǐ zuò."
+        }
+       ],
+       "questions": [
+        {
+         "n": 41,
+         "answer": "E",
+         "prompt": "知道了，不用你帮忙。",
+         "pinyin": "Zhīdào le, búyòng nǐ bāngmáng."
+        },
+        {
+         "n": 42,
+         "answer": "D",
+         "prompt": "有热牛奶吗？",
+         "pinyin": "Yǒu rè niúnǎi ma?"
+        },
+        {
+         "n": 43,
+         "answer": "B",
+         "prompt": "我听了您的课，想问您几个问题。",
+         "pinyin": "Wǒ tīngle nín de kè, xiǎng wèn nín jǐ ge wèntí."
+        },
+        {
+         "n": 44,
+         "answer": "A",
+         "prompt": "便宜了，十块钱都给你了。",
+         "pinyin": "Piányi le, shí kuài qián dōu gěi nǐ le."
+        },
+        {
+         "n": 45,
+         "answer": "C",
+         "prompt": "就用了一次，我不太喜欢那个颜色。",
+         "pinyin": "Jiù yòngle yí cì, wǒ bú tài xǐhuan nàge yánsè."
+        }
+       ]
+      },
+      {
+       "title": "第四部分",
+       "range": "第 46–50 题",
+       "type": "choice",
+       "instruction": "Đọc đoạn văn, trả lời câu có dấu ★ (A, B hoặc C).",
+       "questions": [
+        {
+         "n": 46,
+         "answer": "C",
+         "prompt": "他就住在学校旁边，离得比我近多了。\n★ “我”家：",
+         "pinyin": "Tā jiù zhù zài xuéxiào pángbiān, lí de bǐ wǒ jìnduō le.\n★ “Wǒ” jiā:",
+         "options": [
+          {
+           "key": "A",
+           "text": "在学校旁边",
+           "pinyin": "zài xuéxiào pángbiān"
+          },
+          {
+           "key": "B",
+           "text": "离学校很近",
+           "pinyin": "lí xuéxiào hěn jìn"
+          },
+          {
+           "key": "C",
+           "text": "离学校很远",
+           "pinyin": "lí xuéxiào hěn yuǎn"
+          }
+         ]
+        },
+        {
+         "n": 47,
+         "answer": "C",
+         "prompt": "这个药一天吃三次，每次一包。\n★ 这个药：",
+         "pinyin": "Zhège yào yì tiān chī sān cì, měi cì yì bāo.\n★ Zhège yào:",
+         "options": [
+          {
+           "key": "A",
+           "text": "每天吃一次",
+           "pinyin": "měi tiān chī yí cì"
+          },
+          {
+           "key": "B",
+           "text": "每天吃一包",
+           "pinyin": "měi tiān chī yì bāo"
+          },
+          {
+           "key": "C",
+           "text": "一次吃一包",
+           "pinyin": "yí cì chī yì bāo"
+          }
+         ]
+        },
+        {
+         "n": 48,
+         "answer": "A",
+         "prompt": "看她们笑得！什么事情这么有意思？\n★ 她们：",
+         "pinyin": "Kàn tāmen xiào de! Shénme shìqing zhème yǒu yìsi?\n★ Tāmen:",
+         "options": [
+          {
+           "key": "A",
+           "text": "很高兴",
+           "pinyin": "hěn gāoxìng"
+          },
+          {
+           "key": "B",
+           "text": "没事做",
+           "pinyin": "méishì zuò"
+          },
+          {
+           "key": "C",
+           "text": "没意思",
+           "pinyin": "méi yìsi"
+          }
+         ]
+        },
+        {
+         "n": 49,
+         "answer": "C",
+         "prompt": "虽然王先生有时候人不在公司，但工作没少做。\n★ 王先生：",
+         "pinyin": "Suīrán Wáng xiānsheng yǒushíhou rén bú zài gōngsī, dàn gōngzuò méi shǎo zuò.\n★ Wáng xiānsheng:",
+         "options": [
+          {
+           "key": "A",
+           "text": "不爱工作",
+           "pinyin": "bú ài gōngzuò"
+          },
+          {
+           "key": "B",
+           "text": "经常不上班",
+           "pinyin": "jīngcháng bú shàngbān"
+          },
+          {
+           "key": "C",
+           "text": "有时不去公司",
+           "pinyin": "yǒushí bú qù gōngsī"
+          }
+         ]
+        },
+        {
+         "n": 50,
+         "answer": "A",
+         "prompt": "奶奶一回家就开始忙着准备过年的东西。\n★ 奶奶：",
+         "pinyin": "Nǎinai yì huí jiā jiù kāishǐ mángzhe zhǔnbèi guònián de dōngxi.\n★ Nǎinai:",
+         "options": [
+          {
+           "key": "A",
+           "text": "在准备过年",
+           "pinyin": "zài zhǔnbèi guònián"
+          },
+          {
+           "key": "B",
+           "text": "工作很忙",
+           "pinyin": "gōngzuò hěn máng"
+          },
+          {
+           "key": "C",
+           "text": "过年不回家",
+           "pinyin": "guònián bù huí jiā"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "writing",
+     "title": "三、书写",
+     "subtitle": "Viết",
+     "parts": [
+      {
+       "title": "第一部分",
+       "range": "第 51–55 题",
+       "type": "matching",
+       "instruction": "Chọn bộ phận (A–F) để ghép thành chữ Hán hoàn chỉnh. Bộ E đã dùng cho ví dụ.",
+       "example": "亻 + 十 → 什（什么 shénme） → E",
+       "options": [
+        {
+         "key": "A",
+         "text": "门"
+        },
+        {
+         "key": "B",
+         "text": "丁"
+        },
+        {
+         "key": "C",
+         "text": "寸"
+        },
+        {
+         "key": "D",
+         "text": "巴"
+        },
+        {
+         "key": "E",
+         "text": "十"
+        },
+        {
+         "key": "F",
+         "text": "乍"
+        }
+       ],
+       "questions": [
+        {
+         "n": 51,
+         "answer": "C",
+         "prompt": "guò lái",
+         "image": "30-bo2-w51.jpg"
+        },
+        {
+         "n": 52,
+         "answer": "D",
+         "prompt": "bà mā",
+         "image": "30-bo2-w52.jpg"
+        },
+        {
+         "n": 53,
+         "answer": "F",
+         "prompt": "gōng zuò",
+         "image": "30-bo2-w53.jpg"
+        },
+        {
+         "n": 54,
+         "answer": "A",
+         "prompt": "wǒ men",
+         "image": "30-bo2-w54.jpg"
+        },
+        {
+         "n": 55,
+         "answer": "B",
+         "prompt": "dǎ qiú",
+         "image": "30-bo2-w55.jpg"
+        }
+       ]
+      },
+      {
+       "title": "第二部分",
+       "range": "第 56–60 题",
+       "type": "short",
+       "instruction": "Dựa vào pinyin, gõ chữ Hán còn thiếu vào ô (dùng bàn phím tiếng Trung).",
+       "example": "你想喝（ 茶 chá ）还是喝咖啡？",
+       "questions": [
+        {
+         "n": 56,
+         "answer": "语",
+         "prompt": "请问，这里有人懂汉（　　）吗？",
+         "pinyin": "Qǐngwèn, zhèlǐ yǒu rén dǒng Hànyǔ ma?",
+         "placeholder": "Gõ 1 chữ Hán"
+        },
+        {
+         "n": 57,
+         "answer": "国",
+         "prompt": "过年了，很多人喜欢出（　　）旅游。",
+         "pinyin": "Guònián le, hěn duō rén xǐhuan chūguó lǚyóu.",
+         "placeholder": "Gõ 1 chữ Hán"
+        },
+        {
+         "n": 58,
+         "answer": "长",
+         "prompt": "快走吧，别让人等你太（　　）时间。",
+         "pinyin": "Kuài zǒu ba, bié ràng rén děng nǐ tài cháng shíjiān.",
+         "placeholder": "Gõ 1 chữ Hán"
+        },
+        {
+         "n": 59,
+         "answer": "叫",
+         "prompt": "你能告诉我他（　　）什么名字吗？",
+         "pinyin": "Nǐ néng gàosu wǒ tā jiào shénme míngzi ma?",
+         "placeholder": "Gõ 1 chữ Hán"
+        },
+        {
+         "n": 60,
+         "answer": "字",
+         "prompt": "不好意思，你名字里面的这个（　　）怎么读啊？",
+         "pinyin": "Bù hǎoyìsi, nǐ míngzi lǐmiàn de zhège zì zěnme dú a?",
+         "placeholder": "Gõ 1 chữ Hán"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
