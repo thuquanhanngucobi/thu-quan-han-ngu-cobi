@@ -27,6 +27,7 @@ input{height:48px;border:2px solid var(--thd);border-radius:6px;background:var(-
 .nd small{display:block;font-size:10px;font-weight:400}.nd.ok{background:var(--ngoc);color:var(--card)}.nd.go{background:var(--thd);color:var(--card)}.nd.lk{opacity:.7}
 .nd.kb{border:3px solid var(--gold)}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:2px solid var(--thd);border-radius:8px;background:var(--card);color:var(--ink);font:16px 'Noto Serif',serif;cursor:pointer}
+.tile{padding:8px 14px;margin:4px;border:2px solid var(--thd);border-radius:8px;background:var(--card);color:var(--ink);font:18px 'Noto Serif',serif;cursor:pointer}
 .opt.good{background:var(--ngoc);color:var(--card)}.opt.bad{background:#C9B7A0;text-decoration:line-through}
 .items{display:flex;gap:8px;flex-wrap:wrap}.it{width:84px;padding:4px;border:2px solid var(--gold);border-radius:8px;background:var(--card);color:var(--ink);font:12px 'Noto Serif',serif;cursor:pointer;text-align:center}
 .it[aria-pressed=true]{border-color:var(--thd);outline:3px solid var(--thd)}.it img{height:56px;max-width:70px;object-fit:contain}
@@ -120,6 +121,9 @@ function map(){
  app(`<h1>Bản đồ Thiên học</h1><p class="sm">Số 0 là Thiên Mở Đầu. Viền vàng: thiên có công bố Kim Bảng.</p><div class="grid">${nodes}</div>
  <p class="sm">Xanh ngọc: đã qua · Xanh thủy đậm: đang mở · Nhạt: chưa mở.</p><button class="btn alt" data-act="home">Về Thư Quán</button>`);
 }
+const strip=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const cmp=s=>norm(s).replace(/[\s.,!?;:，。！？；：、"'“”‘’]/g,'');
+const kd=s=>{s=strip(s);return /chinh ta/.test(s)?'dict':/sap xep/.test(s)?'order':/nghe/.test(s)?'listen':'mcq'};
 const norm=s=>String(s==null?'':s).normalize('NFC').trim().toLowerCase();
 function speak(t,f){
  try{
@@ -137,16 +141,34 @@ async function play(n){
  const g=rows.find(r=>/game/i.test(r.dang));
  if(g){const p=g.hoi.trim();if(!/^games\/[\w.-]+\.html$/.test(p))return toast('Đường dẫn game chưa hợp lệ.');
   GAME={n};app(`<h2>${tenThien(n)}</h2><iframe id="gf" src="${esc(p)}" style="width:100%;height:68vh;border:2px solid var(--gold);border-radius:10px;background:#fff" allow="autoplay"></iframe><button class="btn alt" data-act="home">Thoát</button>`);return}
- const qs=rows.map(r=>({hoi:r.hoi,am:r.amThanh,dap:r.dapAn,listen:/nghe/i.test(r.dang),o:shuffle(r.chon.map(s=>({s,c:norm(s)===norm(r.dapAn)})))})).filter(q=>q.o.some(o=>o.c));
+ const qs=rows.map(r=>{const k=kd(r.dang),v=r.dapAn.split('/').map(s=>s.trim()).filter(Boolean);
+  if(k==='dict')return{k,hoi:r.hoi,am:r.amThanh,v,dap:v[0]};
+  if(k==='order')return{k,hoi:r.hoi,v,dap:v[0],w:r.chon,t:shuffle(r.chon.map((s,i)=>({s,i}))),pick:[]};
+  return{k,listen:k==='listen',hoi:r.hoi,am:r.amThanh,dap:r.dapAn,o:shuffle(r.chon.map(s=>({s,c:norm(s)===norm(r.dapAn)})))}
+ }).filter(q=>q.k==='dict'?q.v.length:q.k==='order'?q.v.length&&q.w.length:q.o.some(o=>o.c));
  if(!qs.length)return toast('Cửa ải này Thư Chủ đang xây.');
  Q={n,i:0,ok:0,qs};showQ();
 }
+const head=()=>`<p class="sm">${tenThien(Q.n)} · Câu ${Q.i+1}/${Q.qs.length}</p>`;
 function showQ(){
  const q=Q.qs[Q.i];
- app(`<p class="sm">${tenThien(Q.n)} · Câu ${Q.i+1}/${Q.qs.length}</p>
- ${q.listen?'<div class="card c"><button class="btn" data-act="say">▶ Nghe</button><p class="sm">Nghe rồi chọn đáp án đúng.</p></div>':`<div class="card"><b>${esc(q.hoi)}</b></div>`}
+ if(q.k==='dict'){app(head()+`<div class="card c"><button class="btn" data-act="say">▶ Nghe</button><p class="sm">Nghe rồi gõ lại những gì bạn nghe được.</p></div><input id="ans" style="width:100%" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Gõ đáp án ở đây"><div id="nx"><button class="btn" data-act="chk">Kiểm tra</button></div>`);speak(q.hoi,q.am);return}
+ if(q.k==='order'){app(head()+`<div class="card"><b>${esc(q.hoi||'Sắp xếp các từ thành câu đúng')}</b></div><div class="card" id="ab" style="min-height:64px"></div><div id="bk"></div><div id="nx"><button class="btn" data-act="chk">Kiểm tra</button></div>`);ordR();return}
+ app(head()+`${q.listen?'<div class="card c"><button class="btn" data-act="say">▶ Nghe</button><p class="sm">Nghe rồi chọn đáp án đúng.</p></div>':`<div class="card"><b>${esc(q.hoi)}</b></div>`}
  ${q.o.map((o,i)=>`<button class="opt" data-act="ans" data-i="${i}">${esc(o.s)}</button>`).join('')}<div id="nx"></div>`);
  if(q.listen)speak(q.hoi,q.am);
+}
+function ordR(){
+ const q=Q.qs[Q.i],t=i=>q.t.find(x=>x.i===i);
+ $('#ab').innerHTML=q.pick.map(i=>`<button class="tile" data-act="unpick" data-i="${i}">${esc(t(i).s)}</button>`).join('')||'<span class="sm">Chạm vào các từ bên dưới để xếp câu.</span>';
+ $('#bk').innerHTML=q.t.filter(x=>!q.pick.includes(x.i)).map(x=>`<button class="tile" data-act="pick" data-i="${x.i}">${esc(x.s)}</button>`).join('');
+}
+function chk(){
+ const q=Q.qs[Q.i]; if(q.done)return; let ok;
+ if(q.k==='dict'){const val=$('#ans').value;if(!val.trim())return toast('Hãy gõ đáp án trước.');ok=q.v.some(a=>cmp(a)===cmp(val));$('#ans').readOnly=true}
+ else{if(q.pick.length<q.w.length)return toast('Hãy xếp hết các từ.');const s=q.pick.map(i=>q.w[i]).join('');ok=q.v.some(a=>cmp(a)===cmp(s))}
+ q.done=1;if(ok)Q.ok++;
+ $('#nx').innerHTML=`<div class="card c"><b>${ok?'Chính xác!':'Chưa đúng.'}</b><br>Đáp án: <b>${esc(q.dap)}</b></div><button class="btn" data-act="next">${Q.i+1<Q.qs.length?'Câu tiếp':'Xem kết quả'}</button>`;
 }
 function ans(i){
  const q=Q.qs[Q.i]; if(q.done)return; q.done=1; if(q.o[i].c)Q.ok++;
@@ -192,14 +214,14 @@ async function kb(){
  catch(e){toast(e.message)}
 }
 const A={
- doLogin,home:()=>home(),map,say:()=>{const q=Q.qs[Q.i];speak(q.hoi,q.am)},play:d=>play(d.n),ans:d=>ans(+d.i),next,pick,ward,wear:d=>wear(d.i),saveW,kb,
+ doLogin,home:()=>home(),map,chk,pick:d=>{const q=Q.qs[Q.i];if(!q.done){q.pick.push(+d.i);ordR()}},unpick:d=>{const q=Q.qs[Q.i];if(!q.done){q.pick=q.pick.filter(i=>i!==+d.i);ordR()}},say:()=>{const q=Q.qs[Q.i];speak(q.hoi,q.am)},play:d=>play(d.n),ans:d=>ans(+d.i),next,pick,ward,wear:d=>wear(d.i),saveW,kb,
  retry:()=>PEND&&finish(PEND.n,PEND.score),
  logout(){cred=null;S=null;try{sessionStorage.removeItem('cobi')}catch(e){}login()},
  async setSex(d){try{await api('setProfile',{gioiTinh:d.g});home()}catch(e){toast(e.message)}},
  async setName(){try{await api('setProfile',{tenNhanVat:$('#nm').value});home()}catch(e){$('#err').textContent=e.message}}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&A[b.dataset.act])A[b.dataset.act](b.dataset)});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#f3')&&document.activeElement.tagName==='INPUT')doLogin()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#f3')&&document.activeElement.tagName==='INPUT')doLogin();else if(e.key==='Enter'&&$('#ans'))chk()});
 /* game riêng trong iframe báo điểm: parent.postMessage({type:'cobi-score',score:0-100},location.origin) */
 window.addEventListener('message',e=>{const f=$('#gf');if(!GAME||!f||e.source!==f.contentWindow||e.origin!==location.origin)return;const d=e.data;
  if(d&&d.type==='cobi-score'){const n=GAME.n;GAME=null;finish(n,Math.max(0,Math.min(100,Math.round(+d.score||0))))}});
