@@ -78,13 +78,13 @@ function stage(edit){
  const T=edit?W:S.tuDo,dm=DM(),g=S.hv.gioiTinh||'nam';
  const w=T.filter(t=>t.dangMac&&dm[t.ma]).map(t=>({t,d:dm[t.ma]}));
  const of=l=>w.filter(o=>o.d.loai===l);
- const ao=of('ao')[0],dau=of('dau')[0];
- let base=ao?ao.d.anh:g+'-goc.png'; if(dau&&dau.d.anTramGo)base=base.replace('.png','_np.png');
+ const ao=of('ao')[0],dau=of('dau')[0],nen=of('nen')[0];
+ let base=ao?ao.d.anh:g+'-goc.png';const orig=base; if(dau&&dau.d.anTramGo)base=base.replace('.png','_np.png');
  const free=o=>{const df=DEF[o.d.loai]||DEF.tay,x=o.t.x==null?df.x:o.t.x,y=o.t.y==null?df.y:o.t.y;
   return `<img class="fi${edit?' ed':''}" data-ma="${esc(o.t.ma)}" src="img/${esc(o.d.anh)}" alt="${esc(o.d.ten)}" draggable="false" style="left:${x}%;top:${y}%;width:${df.w}%${o.d.loai==='tay'?';transform:rotate(-25deg)':''}">`};
- return `<div class="stage" id="stage" style="background:${WALL[S.tang-1]}"><div class="win"></div><div class="floor"></div>
+ return `<div class="stage" id="stage" style="background:${WALL[S.tang-1]}${nen?` url(img/${esc(nen.d.anh)}) center/cover no-repeat`:''}">${nen?'':'<div class="win"></div><div class="floor"></div>'}
  ${of('ban').map(free).join('')}${of('thucung').map(free).join('')}
- <img class="ch" src="img/${base}" alt="Nhân vật">${dau?`<img class="ch" src="img/${esc(dau.d.anh)}" alt="">`:''}${of('tay').map(free).join('')}</div>`;
+ <img class="ch" src="img/${base}" alt="Nhân vật" onerror="this.onerror=null;this.src='img/${orig}'">${dau?`<img class="ch" src="img/${esc(dau.d.anh)}" alt="">`:''}${of('tay').map(free).join('')}</div>`;
 }
 
 /* ===== MÀN HÌNH ===== */
@@ -202,7 +202,7 @@ function wList(){
 }
 function wear(i){
  const dm=DM(),t=W[+i],l=dm[t.ma].loai;
- if(!t.dangMac&&(l==='ao'||l==='dau'))W.forEach(o=>{if(dm[o.ma]&&dm[o.ma].loai===l)o.dangMac=false});
+ if(!t.dangMac&&(l==='ao'||l==='dau'||l==='nen'))W.forEach(o=>{if(dm[o.ma]&&dm[o.ma].loai===l)o.dangMac=false});
  t.dangMac=!t.dangMac;wList();
 }
 async function saveW(){
