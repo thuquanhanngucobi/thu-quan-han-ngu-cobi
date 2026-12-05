@@ -142,7 +142,7 @@ async function play(n){
  if(g){const p=g.hoi.trim();if(!/^games\/[\w.-]+\.html$/.test(p))return toast('Đường dẫn game chưa hợp lệ.');
   GAME={n};app(`<h2>${tenThien(n)}</h2><iframe id="gf" src="${esc(p)}" style="width:100%;height:68vh;border:2px solid var(--gold);border-radius:10px;background:#fff" allow="autoplay"></iframe><button class="btn alt" data-act="home">Thoát</button>`);return}
  const qs=rows.map(r=>{const k=kd(r.dang),v=r.dapAn.split('/').map(s=>s.trim()).filter(Boolean);
-  if(k==='dict')return{k,hoi:r.hoi,am:r.amThanh,v,dap:v[0]};
+  if(k==='dict')return{k,hoi:r.hoi.trim()||v[0],am:r.amThanh,v,dap:v[0]};
   if(k==='order')return{k,hoi:r.hoi,v,dap:v[0],w:r.chon,t:shuffle(r.chon.map((s,i)=>({s,i}))),pick:[]};
   return{k,listen:k==='listen',hoi:r.hoi,am:r.amThanh,dap:r.dapAn,o:shuffle(r.chon.map(s=>({s,c:norm(s)===norm(r.dapAn)})))}
  }).filter(q=>q.k==='dict'?q.v.length:q.k==='order'?q.v.length&&q.w.length:q.o.some(o=>o.c));
@@ -160,8 +160,8 @@ function showQ(){
 }
 function ordR(){
  const q=Q.qs[Q.i],t=i=>q.t.find(x=>x.i===i);
- $('#ab').innerHTML=q.pick.map(i=>`<button class="tile" data-act="unpick" data-i="${i}">${esc(t(i).s)}</button>`).join('')||'<span class="sm">Chạm vào các từ bên dưới để xếp câu.</span>';
- $('#bk').innerHTML=q.t.filter(x=>!q.pick.includes(x.i)).map(x=>`<button class="tile" data-act="pick" data-i="${x.i}">${esc(x.s)}</button>`).join('');
+ $('#ab').innerHTML=q.pick.map(i=>`<button class="tile" data-act="tunpick" data-i="${i}">${esc(t(i).s)}</button>`).join('')||'<span class="sm">Chạm vào các từ bên dưới để xếp câu.</span>';
+ $('#bk').innerHTML=q.t.filter(x=>!q.pick.includes(x.i)).map(x=>`<button class="tile" data-act="tpick" data-i="${x.i}">${esc(x.s)}</button>`).join('');
 }
 function chk(){
  const q=Q.qs[Q.i]; if(q.done)return; let ok;
@@ -214,7 +214,7 @@ async function kb(){
  catch(e){toast(e.message)}
 }
 const A={
- doLogin,home:()=>home(),map,chk,pick:d=>{const q=Q.qs[Q.i];if(!q.done){q.pick.push(+d.i);ordR()}},unpick:d=>{const q=Q.qs[Q.i];if(!q.done){q.pick=q.pick.filter(i=>i!==+d.i);ordR()}},say:()=>{const q=Q.qs[Q.i];speak(q.hoi,q.am)},play:d=>play(d.n),ans:d=>ans(+d.i),next,pick,ward,wear:d=>wear(d.i),saveW,kb,
+ doLogin,home:()=>home(),map,chk,tpick:d=>{const q=Q.qs[Q.i];if(!q.done){q.pick.push(+d.i);ordR()}},tunpick:d=>{const q=Q.qs[Q.i];if(!q.done){q.pick=q.pick.filter(i=>i!==+d.i);ordR()}},say:()=>{const q=Q.qs[Q.i];speak(q.hoi,q.am)},play:d=>play(d.n),ans:d=>ans(+d.i),next,pick,ward,wear:d=>wear(d.i),saveW,kb,
  retry:()=>PEND&&finish(PEND.n,PEND.score),
  logout(){cred=null;S=null;try{sessionStorage.removeItem('cobi')}catch(e){}login()},
  async setSex(d){try{await api('setProfile',{gioiTinh:d.g});home()}catch(e){toast(e.message)}},
