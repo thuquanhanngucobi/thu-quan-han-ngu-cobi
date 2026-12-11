@@ -1,0 +1,1063 @@
+{
+ "exams": [
+  {
+   "id": "mophong1",
+   "code": "HSK3-MOPHONG-1",
+   "level": 3,
+   "version": "2.0",
+   "title": "Đề mô phỏng HSK 3 · Số 1",
+   "durationMin": 78,
+   "pointsPerQuestion": 1,
+   "showAnswers": true,
+   "sections": [
+    {
+     "id": "listening",
+     "title": "听力",
+     "subtitle": "Nghe (30 câu)",
+     "audio": "mp1.mp3",
+     "parts": [
+      {
+       "title": "第一部分",
+       "range": "第 1–5 题",
+       "type": "matching",
+       "instruction": "Nghe và chọn ảnh phù hợp (A–F).",
+       "example": "男：喂，请问张经理在吗？女：他正在开会，您半个小时以后再打，好吗？→ D",
+       "options": [
+        {
+         "key": "A",
+         "image": "mp1-l1-a.jpg"
+        },
+        {
+         "key": "B",
+         "image": "mp1-l1-b.jpg"
+        },
+        {
+         "key": "C",
+         "image": "mp1-l1-c.jpg"
+        },
+        {
+         "key": "D",
+         "image": "mp1-l1-d.jpg"
+        },
+        {
+         "key": "E",
+         "image": "mp1-l1-e.jpg"
+        },
+        {
+         "key": "F",
+         "image": "mp1-l1-f.jpg"
+        }
+       ],
+       "questions": [
+        {
+         "n": 1,
+         "answer": "B"
+        },
+        {
+         "n": 2,
+         "answer": "C"
+        },
+        {
+         "n": 3,
+         "answer": "A"
+        },
+        {
+         "n": 4,
+         "answer": "F"
+        },
+        {
+         "n": 5,
+         "answer": "E"
+        }
+       ]
+      },
+      {
+       "title": "第一部分",
+       "range": "第 6–10 题",
+       "type": "matching",
+       "instruction": "Nghe và chọn ảnh phù hợp (A–E).",
+       "options": [
+        {
+         "key": "A",
+         "image": "mp1-l6-a.jpg"
+        },
+        {
+         "key": "B",
+         "image": "mp1-l6-b.jpg"
+        },
+        {
+         "key": "C",
+         "image": "mp1-l6-c.jpg"
+        },
+        {
+         "key": "D",
+         "image": "mp1-l6-d.jpg"
+        },
+        {
+         "key": "E",
+         "image": "mp1-l6-e.jpg"
+        }
+       ],
+       "questions": [
+        {
+         "n": 6,
+         "answer": "B"
+        },
+        {
+         "n": 7,
+         "answer": "E"
+        },
+        {
+         "n": 8,
+         "answer": "D"
+        },
+        {
+         "n": 9,
+         "answer": "A"
+        },
+        {
+         "n": 10,
+         "answer": "C"
+        }
+       ]
+      },
+      {
+       "title": "第二部分",
+       "range": "第 11–20 题",
+       "type": "choice",
+       "instruction": "Nghe đoạn hội thoại và chọn đáp án đúng.",
+       "example": "女：我需要搬一些椅子到楼上办公室，你能来帮忙吗？男：没问题，我再叫几个人来帮你。问：他们要把椅子搬到哪儿？ → B 办公室",
+       "questions": [
+        {
+         "n": 11,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "书店"
+          },
+          {
+           "key": "B",
+           "text": "朋友家"
+          },
+          {
+           "key": "C",
+           "text": "图书馆"
+          }
+         ]
+        },
+        {
+         "n": 12,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "游泳"
+          },
+          {
+           "key": "B",
+           "text": "踢足球"
+          },
+          {
+           "key": "C",
+           "text": "打羽毛球"
+          }
+         ]
+        },
+        {
+         "n": 13,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "text": "头疼"
+          },
+          {
+           "key": "B",
+           "text": "发烧"
+          },
+          {
+           "key": "C",
+           "text": "眼睛不舒服"
+          }
+         ]
+        },
+        {
+         "n": 14,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "行李多"
+          },
+          {
+           "key": "B",
+           "text": "时间不多"
+          },
+          {
+           "key": "C",
+           "text": "天气不好"
+          }
+         ]
+        },
+        {
+         "n": 15,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "牛奶"
+          },
+          {
+           "key": "B",
+           "text": "咖啡"
+          },
+          {
+           "key": "C",
+           "text": "奶茶"
+          }
+         ]
+        },
+        {
+         "n": 16,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "text": "商店"
+          },
+          {
+           "key": "B",
+           "text": "医院"
+          },
+          {
+           "key": "C",
+           "text": "学校"
+          }
+         ]
+        },
+        {
+         "n": 17,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "爬山"
+          },
+          {
+           "key": "B",
+           "text": "骑车"
+          },
+          {
+           "key": "C",
+           "text": "去水上公园"
+          }
+         ]
+        },
+        {
+         "n": 18,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "把书还给他"
+          },
+          {
+           "key": "B",
+           "text": "帮他借一本书"
+          },
+          {
+           "key": "C",
+           "text": "再去买一本书"
+          }
+         ]
+        },
+        {
+         "n": 19,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "text": "夏天"
+          },
+          {
+           "key": "B",
+           "text": "秋天"
+          },
+          {
+           "key": "C",
+           "text": "冬天"
+          }
+         ]
+        },
+        {
+         "n": 20,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "唱得很好听"
+          },
+          {
+           "key": "B",
+           "text": "跳得不太好"
+          },
+          {
+           "key": "C",
+           "text": "跳得好极了"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "第三部分",
+       "range": "第 21–30 题",
+       "type": "choice",
+       "instruction": "Nghe đoạn văn và chọn đáp án đúng.",
+       "example": "那个年轻人刚来公司不久，很有工作热情，人也很聪明。问：关于那个年轻人，可以知道什么？ → A 很聪明",
+       "questions": [
+        {
+         "n": 21,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "坐飞机"
+          },
+          {
+           "key": "B",
+           "text": "送朋友"
+          },
+          {
+           "key": "C",
+           "text": "接哥哥"
+          }
+         ]
+        },
+        {
+         "n": 22,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "text": "做练习"
+          },
+          {
+           "key": "B",
+           "text": "看故事书"
+          },
+          {
+           "key": "C",
+           "text": "听中文歌"
+          }
+         ]
+        },
+        {
+         "n": 23,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "周四下午三点"
+          },
+          {
+           "key": "B",
+           "text": "周五下午四点"
+          },
+          {
+           "key": "C",
+           "text": "周一上午十点"
+          }
+         ]
+        },
+        {
+         "n": 24,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "黑色的裤子"
+          },
+          {
+           "key": "B",
+           "text": "黄色的裙子"
+          },
+          {
+           "key": "C",
+           "text": "白色的上衣"
+          }
+         ]
+        },
+        {
+         "n": 25,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "text": "很便宜"
+          },
+          {
+           "key": "B",
+           "text": "上菜很快"
+          },
+          {
+           "key": "C",
+           "text": "每个菜都很好吃"
+          }
+         ]
+        },
+        {
+         "n": 26,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "不看笔记"
+          },
+          {
+           "key": "B",
+           "text": "不做练习"
+          },
+          {
+           "key": "C",
+           "text": "先复习错题"
+          }
+         ]
+        },
+        {
+         "n": 27,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "text": "更瘦了"
+          },
+          {
+           "key": "B",
+           "text": "更健康了"
+          },
+          {
+           "key": "C",
+           "text": "更开心了"
+          }
+         ]
+        },
+        {
+         "n": 28,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "很新鲜"
+          },
+          {
+           "key": "B",
+           "text": "有点儿贵"
+          },
+          {
+           "key": "C",
+           "text": "又大又甜"
+          }
+         ]
+        },
+        {
+         "n": 29,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "可以看电影"
+          },
+          {
+           "key": "B",
+           "text": "可以拍照片"
+          },
+          {
+           "key": "C",
+           "text": "可以玩游戏"
+          }
+         ]
+        },
+        {
+         "n": 30,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "坐车时"
+          },
+          {
+           "key": "B",
+           "text": "等人时"
+          },
+          {
+           "key": "C",
+           "text": "睡觉前"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reading",
+     "title": "阅读",
+     "subtitle": "Đọc (30 câu)",
+     "parts": [
+      {
+       "title": "第一部分",
+       "range": "第 31–35 题",
+       "type": "matching",
+       "instruction": "Chọn câu đáp lại phù hợp.",
+       "example": "你知道怎么去国家图书馆吗？→ E",
+       "options": [
+        {
+         "key": "A",
+         "text": "它太甜了，我不喜欢。"
+        },
+        {
+         "key": "B",
+         "text": "我要办一张信用卡。"
+        },
+        {
+         "key": "C",
+         "text": "你看见前面的红绿灯了吗？就在那儿。"
+        },
+        {
+         "key": "D",
+         "text": "她是担心你，你再和她说说吧。"
+        },
+        {
+         "key": "E",
+         "text": "当然。我们先坐公交车，然后换地铁。"
+        },
+        {
+         "key": "F",
+         "text": "下午开始得晚，还得一个多小时呢。"
+        }
+       ],
+       "questions": [
+        {
+         "n": 31,
+         "answer": "C",
+         "prompt": "请问，国家网球场在哪儿？"
+        },
+        {
+         "n": 32,
+         "answer": "A",
+         "prompt": "这个蛋糕你怎么只吃了一口，是不好吃吗？"
+        },
+        {
+         "n": 33,
+         "answer": "F",
+         "prompt": "运动会已经结束了？"
+        },
+        {
+         "n": 34,
+         "answer": "D",
+         "prompt": "我妈妈不同意我去留学，我很难过。"
+        },
+        {
+         "n": 35,
+         "answer": "B",
+         "prompt": "你去银行做什么？"
+        }
+       ]
+      },
+      {
+       "title": "第一部分",
+       "range": "第 36–40 题",
+       "type": "matching",
+       "instruction": "Chọn câu đáp lại phù hợp.",
+       "options": [
+        {
+         "key": "A",
+         "text": "你等我一会儿，我走楼梯，不坐电梯。"
+        },
+        {
+         "key": "B",
+         "text": "老师的桌子上放着一张，你可以去看看是不是你的。"
+        },
+        {
+         "key": "C",
+         "text": "我们去尝尝西北菜怎么样？"
+        },
+        {
+         "key": "D",
+         "text": "小李要搬家了，都拿给他吧。"
+        },
+        {
+         "key": "E",
+         "text": "行，一直走路，我也有点儿累了。"
+        }
+       ],
+       "questions": [
+        {
+         "n": 36,
+         "answer": "B",
+         "prompt": "我找不到校园卡了。"
+        },
+        {
+         "n": 37,
+         "answer": "A",
+         "prompt": "我家住五层，你快上来吧。"
+        },
+        {
+         "n": 38,
+         "answer": "D",
+         "prompt": "这些纸箱子还要吗？"
+        },
+        {
+         "n": 39,
+         "answer": "C",
+         "prompt": "今天我请客，你想吃什么？"
+        },
+        {
+         "n": 40,
+         "answer": "E",
+         "prompt": "那边有草地，我们过去休息一下吧。"
+        }
+       ]
+      },
+      {
+       "title": "第二部分",
+       "range": "第 41–45 题",
+       "type": "matching",
+       "instruction": "Chọn từ điền vào chỗ trống.",
+       "example": "中间那双（E 鞋）是谁的？",
+       "options": [
+        {
+         "key": "A",
+         "text": "相信"
+        },
+        {
+         "key": "B",
+         "text": "冰箱"
+        },
+        {
+         "key": "C",
+         "text": "机会"
+        },
+        {
+         "key": "D",
+         "text": "奇怪"
+        },
+        {
+         "key": "E",
+         "text": "鞋"
+        },
+        {
+         "key": "F",
+         "text": "船"
+        }
+       ],
+       "questions": [
+        {
+         "n": 41,
+         "answer": "D",
+         "prompt": "这只鸟的嘴长得真（　　）。"
+        },
+        {
+         "n": 42,
+         "answer": "A",
+         "prompt": "（　　）我，这件事对公司不会有影响的。"
+        },
+        {
+         "n": 43,
+         "answer": "B",
+         "prompt": "你别忘了把那些水果放进（　　）里去。"
+        },
+        {
+         "n": 44,
+         "answer": "C",
+         "prompt": "我想去大城市工作，（　　）更多一些。"
+        },
+        {
+         "n": 45,
+         "answer": "F",
+         "prompt": "小时候，爷爷奶奶经常带我去河边坐（　　）。"
+        }
+       ]
+      },
+      {
+       "title": "第二部分",
+       "range": "第 46–50 题",
+       "type": "matching",
+       "instruction": "Chọn từ điền vào chỗ trống.",
+       "example": "A：明天放假，你打算干什么？B：我要去办（D 护照）。",
+       "options": [
+        {
+         "key": "A",
+         "text": "酒"
+        },
+        {
+         "key": "B",
+         "text": "音乐"
+        },
+        {
+         "key": "C",
+         "text": "认得"
+        },
+        {
+         "key": "D",
+         "text": "护照"
+        },
+        {
+         "key": "E",
+         "text": "打扫"
+        },
+        {
+         "key": "F",
+         "text": "照顾"
+        }
+       ],
+       "questions": [
+        {
+         "n": 46,
+         "answer": "C",
+         "prompt": "A：你不（　　）我了？我是你的老同学啊！\nB：你是李明？真没想到能在这儿遇见你！"
+        },
+        {
+         "n": 47,
+         "answer": "E",
+         "prompt": "A：房间里太脏了，需要（　　）一下了。\nB：我现在有点儿忙，还是晚上再干吧。"
+        },
+        {
+         "n": 48,
+         "answer": "A",
+         "prompt": "A：你的脸怎么这么红？\nB：可能是因为我刚才喝了几口（　　）吧。"
+        },
+        {
+         "n": 49,
+         "answer": "F",
+         "prompt": "A：第一次出国，你要（　　）好自己。\nB：放心吧，我已经不是小孩子了。"
+        },
+        {
+         "n": 50,
+         "answer": "B",
+         "prompt": "A：你对什么感兴趣？\nB：我喜欢听（　　），也爱唱歌。"
+        }
+       ]
+      },
+      {
+       "title": "第三部分",
+       "range": "第 51–60 题",
+       "type": "choice",
+       "instruction": "Đọc đoạn văn và chọn đáp án đúng.",
+       "example": "您是来参加今天会议的吗？您来早了一点儿，现在才八点半。您先进来坐吧。★会议最可能几点开始？ → C 9:00",
+       "questions": [
+        {
+         "n": 51,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "经常问路"
+          },
+          {
+           "key": "B",
+           "text": "不总开车"
+          },
+          {
+           "key": "C",
+           "text": "习惯说左右"
+          }
+         ],
+         "prompt": "★那里的人：",
+         "passage": "我在这里问过几次路，他们总是告诉我向左走或者向右走，看来这里的人不习惯说东南西北。"
+        },
+        {
+         "n": 52,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "很开心"
+          },
+          {
+           "key": "B",
+           "text": "考得很好"
+          },
+          {
+           "key": "C",
+           "text": "明天过生日"
+          }
+         ],
+         "prompt": "★他：",
+         "passage": "李老师不但记得我的生日，还为我准备了礼物。他这么关心我，我真的很开心！"
+        },
+        {
+         "n": 53,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "去运动"
+          },
+          {
+           "key": "B",
+           "text": "找宾馆"
+          },
+          {
+           "key": "C",
+           "text": "买自行车"
+          }
+         ],
+         "prompt": "★他今天早上打算做什么？",
+         "passage": "我今天早上要出去锻炼的时候，发现运动鞋不见了。我昨天回家以后放在门口了，怎么睡一觉就没有了？"
+        },
+        {
+         "n": 54,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "text": "不用还"
+          },
+          {
+           "key": "B",
+           "text": "应该还回去"
+          },
+          {
+           "key": "C",
+           "text": "以后不能再借"
+          }
+         ],
+         "prompt": "★根据这段话，借的东西：",
+         "passage": "中国有句话叫“有借有还，再借不难”，意思是说，借了别人的东西一定要还回去，这样以后再借就比较容易。"
+        },
+        {
+         "n": 55,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "跟别人聊聊"
+          },
+          {
+           "key": "B",
+           "text": "上网找办法"
+          },
+          {
+           "key": "C",
+           "text": "请家人帮助自己"
+          }
+         ],
+         "prompt": "★他觉得遇到问题时，应该：",
+         "passage": "遇到问题时，有的人愿意自己想办法，可我觉得跟别人聊聊，特别是跟合适的人聊，能更快找到解决问题的方法。"
+        },
+        {
+         "n": 56,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "更热情了"
+          },
+          {
+           "key": "B",
+           "text": "朋友变少了"
+          },
+          {
+           "key": "C",
+           "text": "学到了新东西"
+          }
+         ],
+         "prompt": "★旅游让他：",
+         "passage": "我最大的爱好就是旅游，只要有时间，我就会去旅游。旅游让我认识了一些新朋友，也让我看到外面的世界有多大，还让我学到了很多书上学不到的新东西。"
+        },
+        {
+         "n": 57,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "很便宜"
+          },
+          {
+           "key": "B",
+           "text": "很难买到"
+          },
+          {
+           "key": "C",
+           "text": "在公园里卖"
+          }
+         ],
+         "prompt": "★以前，一碗大碗茶：",
+         "passage": "你知道北京的“大碗茶”吗？好多老北京人都爱喝。口渴的时候，喝上一碗，舒服极了。以前，北京的路边经常能看到卖大碗茶的，经过那里的人只需要花几分钱，就能买一碗。现在如果想喝大碗茶，要去茶馆才能喝到了。"
+        },
+        {
+         "n": 58,
+         "answer": "B",
+         "options": [
+          {
+           "key": "A",
+           "text": "路边"
+          },
+          {
+           "key": "B",
+           "text": "茶馆"
+          },
+          {
+           "key": "C",
+           "text": "商场"
+          }
+         ],
+         "prompt": "★现在在哪儿能喝到大碗茶？",
+         "passage": "你知道北京的“大碗茶”吗？好多老北京人都爱喝。口渴的时候，喝上一碗，舒服极了。以前，北京的路边经常能看到卖大碗茶的，经过那里的人只需要花几分钱，就能买一碗。现在如果想喝大碗茶，要去茶馆才能喝到了。"
+        },
+        {
+         "n": 59,
+         "answer": "C",
+         "options": [
+          {
+           "key": "A",
+           "text": "打扫办公室"
+          },
+          {
+           "key": "B",
+           "text": "给经理开车"
+          },
+          {
+           "key": "C",
+           "text": "回答游客的问题"
+          }
+         ],
+         "prompt": "★这个工作主要做什么？",
+         "passage": "我们是一家在南京的旅游公司，正在找能在办公室工作的外国人，主要工作是给外国游客打电话、写邮件，回答他们的问题。我们的要求是：18岁以上，会说中文，了解中国文化，工作认真、努力。如果您感兴趣，可以给我们打电话或者发邮件。"
+        },
+        {
+         "n": 60,
+         "answer": "A",
+         "options": [
+          {
+           "key": "A",
+           "text": "会说中文"
+          },
+          {
+           "key": "B",
+           "text": "是南京人"
+          },
+          {
+           "key": "C",
+           "text": "喜欢旅游"
+          }
+         ],
+         "prompt": "★这个工作要求：",
+         "passage": "我们是一家在南京的旅游公司，正在找能在办公室工作的外国人，主要工作是给外国游客打电话、写邮件，回答他们的问题。我们的要求是：18岁以上，会说中文，了解中国文化，工作认真、努力。如果您感兴趣，可以给我们打电话或者发邮件。"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "writing",
+     "title": "书写",
+     "subtitle": "Viết (10 câu)",
+     "parts": [
+      {
+       "title": "第一部分",
+       "range": "第 61–65 题",
+       "type": "short",
+       "instruction": "Điền chữ Hán còn thiếu vào chỗ trống (có gợi ý pinyin).",
+       "example": "咱们一会儿（打 dǎ）车回家吧。",
+       "questions": [
+        {
+         "n": 61,
+         "answer": "养",
+         "pinyin": "yǎng",
+         "prompt": "我（　　）了一只小猫和一只小狗。",
+         "placeholder": "Nhập 1 chữ Hán"
+        },
+        {
+         "n": 62,
+         "answer": "树",
+         "pinyin": "shù",
+         "prompt": "我站在那些（　　）中间，你帮我拍张照吧。",
+         "placeholder": "Nhập 1 chữ Hán"
+        },
+        {
+         "n": 63,
+         "answer": "开",
+         "pinyin": "kāi",
+         "prompt": "你离（　　）教室的时候记得把灯关了。",
+         "placeholder": "Nhập 1 chữ Hán"
+        },
+        {
+         "n": 64,
+         "answer": "于",
+         "pinyin": "yú",
+         "prompt": "我们等了三个多小时，飞机终（　　）起飞了。",
+         "placeholder": "Nhập 1 chữ Hán"
+        },
+        {
+         "n": 65,
+         "answer": "怕",
+         "pinyin": "pà",
+         "prompt": "儿子从小就害（　　）水，所以到现在都不会游泳。",
+         "placeholder": "Nhập 1 chữ Hán"
+        }
+       ]
+      },
+      {
+       "title": "第二部分",
+       "range": "第 66–70 题",
+       "type": "essay",
+       "instruction": "Xem ảnh, dùng từ cho sẵn viết thành một câu hoàn chỉnh. (Giáo viên chấm tay)",
+       "example": "开心 → 他开心得跳起来了。",
+       "questions": [
+        {
+         "n": 66,
+         "image": "mp1-w66.jpg",
+         "keywords": [
+          "见面"
+         ],
+         "rows": 2,
+         "placeholder": "Dùng từ gợi ý để viết một câu hoàn chỉnh"
+        },
+        {
+         "n": 67,
+         "image": "mp1-w67.jpg",
+         "keywords": [
+          "画家"
+         ],
+         "rows": 2,
+         "placeholder": "Dùng từ gợi ý để viết một câu hoàn chỉnh"
+        },
+        {
+         "n": 68,
+         "image": "mp1-w68.jpg",
+         "keywords": [
+          "可爱"
+         ],
+         "rows": 2,
+         "placeholder": "Dùng từ gợi ý để viết một câu hoàn chỉnh"
+        },
+        {
+         "n": 69,
+         "image": "mp1-w69.jpg",
+         "keywords": [
+          "迟到"
+         ],
+         "rows": 2,
+         "placeholder": "Dùng từ gợi ý để viết một câu hoàn chỉnh"
+        },
+        {
+         "n": 70,
+         "image": "mp1-w70.jpg",
+         "keywords": [
+          "双"
+         ],
+         "rows": 2,
+         "placeholder": "Dùng từ gợi ý để viết một câu hoàn chỉnh"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -111,6 +111,7 @@ audio{width:100%; margin:4px 0 12px}
 .q:first-of-type{border-top:0}
 .q .num{display:inline-block; min-width:2.4em; font-weight:700; color:var(--blue); font-size:1.08rem}
 .q .zh{font-size:1.4rem; white-space:pre-line}
+.q .zh.star{display:block; font-size:1.2rem; margin:4px 0 6px}
 .q .py{color:var(--muted); font-size:.92rem; white-space:pre-line; margin-left:2.4em}
 .q .body{margin-left:2.4em}
 .pic{max-width:100%; max-height:200px; border-radius:6px; display:block; margin:6px 0; background:#fff}
@@ -172,7 +173,7 @@ td.good{color:var(--ok); font-weight:700} td.badc{color:var(--bad); font-weight:
    ===================================================================== */
 // Dán link Web App Google Apps Script (đuôi /exec) nhận kết quả bài thi vào đây.
 // Để trống: học viên vẫn làm và xem điểm bình thường, chỉ là kết quả không gửi về Google Sheet.
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxlmDP7qPhWqa_ganBxLErrU97Q3kCkuJzugVgPifNokGN0Qqlhj8gBnlt3sd2pdsvEfA/exec';
+const SCRIPT_URL = '';
 
 /* =====================================================================
    DỮ LIỆU: mỗi cấp 1 file  hsk1.json … hsk6.json  (thêm đề = thêm 1 khối vào mảng "exams")
@@ -416,7 +417,11 @@ async function viewExam(level, id) {
   function renderQ(q) {
     const t = q._type;
     const wrap = h('div', { class: 'q', id: 'q' + q.n });
-    wrap.append(h('div', {}, h('span', { class: 'num', text: q.n + '.' }), q.prompt ? h('span', { class: 'zh', text: q.prompt }) : null));
+    wrap.append(h('div', {}, h('span', { class: 'num', text: q.n + '.' }), (q.prompt && !q.passage) ? h('span', { class: 'zh', text: q.prompt }) : null));
+    if (q.passage) {
+      wrap.append(h('div', { class: 'passage', text: q.passage }));
+      if (q.prompt) wrap.append(h('div', { class: 'zh star', text: q.prompt }));
+    }
     if (q.pinyin) wrap.append(h('div', { class: 'py', text: q.pinyin }));
     const body = h('div', { class: 'body' });
     if (q.image) body.append(pic(q.image));
