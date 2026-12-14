@@ -89,8 +89,12 @@ a{color:var(--blue)} button{font:inherit; cursor:pointer}
 .form input[type=text]{display:block; width:100%; margin-top:5px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fffdf6}
 .form input:focus,textarea:focus,input.short:focus{outline:2px solid var(--sea); border-color:var(--sea)}
 .info{padding-left:20px; color:#34475a}
-.examhead{position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:8px 14px; margin:0 -4px 12px;
+.examhead{position:sticky; top:0; z-index:20; display:block; padding:8px 14px; margin:0 -4px 12px;
   background:rgba(246,238,219,.94); backdrop-filter:blur(6px); border:1px solid var(--line); border-radius:10px; box-shadow:0 4px 12px rgba(30,63,102,.1)}
+.eh-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.examhead .tabs{margin:8px 0 0}
+.examhead .tabs button{padding:6px; min-width:110px}
+#timer:empty{display:none}
 .examhead .eh-title{font-weight:700; color:var(--blue-d); flex:1; min-width:120px}
 .examhead .progress{color:var(--muted); font-size:.9rem}
 #timer{white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:700; color:#fff; background:var(--blue); padding:3px 14px; border-radius:999px}
@@ -107,7 +111,8 @@ a{color:var(--blue)} button{font:inherit; cursor:pointer}
 .passage{background:rgba(207,221,224,.35); border-left:4px solid var(--teal); padding:10px 14px; margin:8px 0 12px; white-space:pre-line; font-size:1.12rem; border-radius:0 8px 8px 0}
 audio{width:100%; margin:4px 0 12px}
 .audio-miss{color:var(--bad); font-size:.88rem; margin:-6px 0 10px}
-.q{padding:12px 0; border-top:1px dashed var(--line); scroll-margin-top:80px}
+.q{padding:12px 6px; border-top:1px dashed var(--line); scroll-margin-top:150px; border-radius:8px; transition:background .6s}
+.q.flash{background:rgba(74,138,154,.22)}
 .q:first-of-type{border-top:0}
 .q .num{display:inline-block; min-width:2.4em; font-weight:700; color:var(--blue); font-size:1.08rem}
 .q .zh{font-size:1.4rem; white-space:pre-line}
@@ -140,6 +145,19 @@ textarea{width:100%; min-height:120px; padding:11px; border:1px solid var(--line
 .count{font-size:.8rem; color:var(--muted); text-align:right}
 .kw{display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; align-items:center}
 .kw span{background:rgba(74,138,154,.18); color:#235a66; border-radius:6px; padding:0 10px}
+.opts.m{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.opts.m .opt{align-items:flex-start; text-align:left; font-size:1.08rem}
+.opt.thumb{flex-direction:column; min-width:96px; padding:6px}
+.opt.thumb .pic{max-height:70px; margin:2px auto}
+.navrow{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin:10px 0 14px}
+.legend{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:8px 0 14px}
+.cell{display:inline-flex; align-items:center; justify-content:center; min-width:40px; height:40px; border-radius:8px; border:2px solid var(--blue); font:inherit; font-weight:700; cursor:default}
+.cell.done{background:var(--blue); color:#fff}
+.cell.todo{background:#f6e3ad; border-color:#c39a3a; color:#6b4a0f}
+button.cell{cursor:pointer} button.cell:hover{transform:translateY(-1px); box-shadow:0 2px 6px rgba(30,63,102,.25)}
+.leftn{color:#8a6414} .leftn.ok{color:var(--ok)}
+.gridsec{margin:10px 0 16px} .gridsec h3{font-size:1.15rem; margin-bottom:8px}
+.qgrid{display:flex; flex-wrap:wrap; gap:8px}
 .bar{display:flex; justify-content:center; gap:10px; margin:20px 0 6px}
 
 /* kết quả */
@@ -165,15 +183,16 @@ td.good{color:var(--ok); font-weight:700} td.badc{color:var(--bad); font-weight:
 </style>
 </head>
 <body>
+<script src="ketqua-config.js"></script>
 <div id="app"><p style="text-align:center;color:#5d6b78">Đang tải…</p></div>
 
 <script>
 /* =====================================================================
    CẤU HÌNH – chỉ có 1 dòng cần sửa
    ===================================================================== */
-// Dán link Web App Google Apps Script (đuôi /exec) nhận kết quả bài thi vào đây.
+// Link Web App Google Apps Script (đuôi /exec) được dán trong file ketqua-config.js (cùng thư mục) – KHÔNG cần sửa file này.
 // Để trống: học viên vẫn làm và xem điểm bình thường, chỉ là kết quả không gửi về Google Sheet.
-const SCRIPT_URL = '';
+const SCRIPT_URL = String(window.KHAOTHI_SCRIPT_URL || '').trim();
 
 /* =====================================================================
    DỮ LIỆU: mỗi cấp 1 file  hsk1.json … hsk6.json  (thêm đề = thêm 1 khối vào mảng "exams")
@@ -349,7 +368,9 @@ async function viewExam(level, id) {
   let student = (run && run.student) || store.get('cobi:student') || { name: '', cls: '' };
   let startAt = (run && run.startAt) || 0;
   let activeTab = 0, timerId = null, inProgress = false, submitted = false;
-  const persist = () => store.set(RUN, { student, startAt, answers });
+  const REVIEW_SEC = (exam.reviewMin != null ? exam.reviewMin : 5) * 60;
+  let phase = 'exam', reviewEnd = (run && run.reviewEnd) || 0, reviewWhy = '', viewMode = 'questions';
+  const persist = () => store.set(RUN, { student, startAt, answers, reviewEnd });
   const answered = n => { const v = answers[n]; return v != null && v !== '' && !(Array.isArray(v) && !v.length); };
   const beforeUnload = e => { if (inProgress) { e.preventDefault(); e.returnValue = ''; } };
   window.addEventListener('beforeunload', beforeUnload);
@@ -374,14 +395,15 @@ async function viewExam(level, id) {
 
   /* ---- điều khiển theo loại câu ---- */
   function choiceControl(q, list, compact) {
-    const box = h('div', { class: 'opts' });
+    const box = h('div', { class: 'opts' + (q._type === 'matching' && !compact && !list.some(o => o.image) ? ' m' : '') });
     const sync = () => box.querySelectorAll('.opt').forEach(b => b.classList.toggle('on', answers[q.n] === b.dataset.v));
     list.forEach(o => {
       const k = o.key; let inner;
       if (compact) inner = [k];
+      else if (o.image && q._type === 'matching') inner = [h('span', { class: 'k', text: k }), pic(o.image)];
       else if (o.image) inner = [pic(o.image), h('span', { class: 'k', text: k })];
       else inner = [h('span', { class: 'k', text: k }), h('span', {}, o.pinyin ? h('div', { class: 'opy', text: o.pinyin }) : null, o.text || '')];
-      box.append(h('button', { type: 'button', dataset: { v: k }, class: 'opt' + (o.image && !compact ? ' img' : (!compact ? ' row' : '')),
+      box.append(h('button', { type: 'button', dataset: { v: k }, class: 'opt' + (o.image && q._type === 'matching' && !compact ? ' thumb' : o.image && !compact ? ' img' : (!compact ? ' row' : '')),
         onclick: () => { setAnswer(q, answers[q.n] === k ? null : k); sync(); } }, inner));
     });
     sync(); return box;
@@ -428,7 +450,7 @@ async function viewExam(level, id) {
     if (q.audio) body.append(audioEl(q.audio));
     if (q.keywords && q.keywords.length) body.append(h('div', { class: 'kw' }, 'Từ gợi ý: ', q.keywords.map(k => h('span', { text: k }))));
     if (t === 'truefalse') body.append(tfBox(q));
-    else if (t === 'matching') body.append(choiceControl(q, opts(q), true));
+    else if (t === 'matching') body.append(choiceControl(q, opts(q), !opts(q).some(o => o.text || o.image)));
     else if (t === 'choice') body.append(choiceControl(q, opts(q), false));
     else if (t === 'ordering') body.append(orderingControl(q));
     else if (t === 'short') body.append(shortControl(q));
@@ -460,40 +482,91 @@ async function viewExam(level, id) {
   const qnavEl = h('div', { class: 'qnav' });
   const contentEl = h('div');
   const tabsEl = h('div', { class: 'tabs' });
+  const secName = s => s.title + (s.subtitle ? ' · ' + s.subtitle : '');
+  const submitBtn = h('button', { class: 'btn btn-primary sm', type: 'button', onclick: () => onSubmitClick() }, 'Nộp bài');
+  const gridBtn = h('button', { class: 'btn btn-ghost sm', type: 'button', style: 'display:none', onclick: () => renderGrid() }, 'Bảng xem lại');
+  function syncHead() {
+    submitBtn.textContent = phase === 'review' ? 'Nộp bài chính thức' : 'Nộp bài';
+    gridBtn.style.display = phase === 'review' ? '' : 'none';
+  }
   function refreshProgress() {
     progressEl.textContent = `Đã làm ${Q.filter(q => answered(q.n)).length}/${total}`;
     qnavEl.querySelectorAll('a').forEach(a => a.classList.toggle('done', answered(Number(a.dataset.n))));
   }
+  function navRow() {
+    const i = activeTab, last = exam.sections.length - 1;
+    return h('div', { class: 'navrow' },
+      i > 0 ? h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => gotoTab(i - 1) }, '← ' + secName(exam.sections[i - 1])) : h('span'),
+      phase === 'review' ? h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => renderGrid() }, 'Về bảng xem lại') : null,
+      i < last ? h('button', { class: 'btn btn-primary', type: 'button', onclick: () => gotoTab(i + 1) }, secName(exam.sections[i + 1]) + ' →')
+               : h('button', { class: 'btn btn-primary', type: 'button', onclick: () => onSubmitClick() }, phase === 'review' ? 'Nộp bài chính thức' : 'Nộp bài'));
+  }
+  function gotoTab(i) { activeTab = i; renderTab(); }
   function renderTab() {
+    viewMode = 'questions';
     const sec = exam.sections[activeTab];
     contentEl.replaceChildren();
+    contentEl.append(navRow());
     if (sec.audio) contentEl.append(audioEl(sec.audio));
     sec.parts.forEach(p => contentEl.append(renderPart(p)));
+    contentEl.append(navRow());
+    qnavEl.style.display = '';
     qnavEl.replaceChildren(...Q.filter(q => q._sec === activeTab).map(q => h('a', { dataset: { n: q.n }, text: q.n,
       onclick: ev => { ev.preventDefault(); document.getElementById('q' + q.n)?.scrollIntoView({ behavior: 'smooth' }); } })));
     tabsEl.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === activeTab));
     refreshProgress(); window.scrollTo({ top: 0 });
   }
+  function goToQ(n) {
+    const q = Q.find(x => x.n === n); if (!q) return;
+    activeTab = q._sec; renderTab();
+    const el = document.getElementById('q' + n);
+    if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1800); }
+  }
+  function renderGrid() {
+    viewMode = 'grid';
+    const left = Q.filter(q => !answered(q.n)).length;
+    qnavEl.style.display = 'none';
+    tabsEl.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+    contentEl.replaceChildren(h('div', { class: 'summary' },
+      h('h2', { text: 'Bảng xem lại bài làm' }),
+      h('p', { class: 'note', text: (reviewWhy ? reviewWhy + ' ' : '') + 'Bấm vào số câu để quay lại câu đó và sửa bài. Hết thời gian xem lại, hệ thống sẽ tự nộp bài.' }),
+      h('div', { class: 'legend' }, h('span', { class: 'cell done', text: '✓' }), ' Đã làm   ', h('span', { class: 'cell todo', text: '·' }), ' Chưa làm',
+        h('b', { class: left ? 'leftn' : 'leftn ok', text: left ? `   Còn ${left} câu chưa làm` : '   Đã làm hết tất cả các câu' })),
+      exam.sections.map((sec, si) => h('div', { class: 'gridsec' }, h('h3', { text: secName(sec) }),
+        h('div', { class: 'qgrid' }, Q.filter(q => q._sec === si).map(q =>
+          h('button', { type: 'button', class: 'cell ' + (answered(q.n) ? 'done' : 'todo'), text: q.n, onclick: () => goToQ(q.n) }))))),
+      h('div', { class: 'actions' }, h('button', { class: 'btn btn-primary', type: 'button', onclick: () => finalSubmit() }, 'Nộp bài chính thức'))));
+    window.scrollTo({ top: 0 });
+  }
+  function enterReview(byTimeout) {
+    if (phase === 'review' || submitted) return;
+    phase = 'review'; reviewEnd = reviewEnd || Date.now() + REVIEW_SEC * 1000; persist();
+    reviewWhy = byTimeout ? 'Đã hết giờ làm bài – bạn có thêm thời gian để xem lại.' : '';
+    syncHead(); tick(); renderGrid();
+  }
+  function tick() {
+    const now = Date.now(); let left;
+    if (phase === 'review') left = Math.max(0, Math.round((reviewEnd - now) / 1000));
+    else if (exam.durationMin) left = Math.max(0, Math.round((startAt + exam.durationMin * 60000 - now) / 1000));
+    else { timerEl.textContent = ''; return; }
+    timerEl.textContent = (phase === 'review' ? 'Xem lại ' : '') + `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+    timerEl.classList.toggle('warn', phase === 'review' ? left <= 60 : left <= 300);
+    if (left === 0) { if (phase === 'review') submit(true); else enterReview(true); }
+  }
   function startExam() {
     inProgress = true;
     if (!startAt) startAt = Date.now();
+    if (reviewEnd) phase = 'review';
     store.set('cobi:student', student); persist();
-    tabsEl.replaceChildren(...exam.sections.map((s, i) => h('button', { type: 'button', onclick: () => { activeTab = i; renderTab(); } }, s.title + (s.subtitle ? ' · ' + s.subtitle : ''))));
+    tabsEl.replaceChildren(...exam.sections.map((s, i) => h('button', { type: 'button', onclick: () => gotoTab(i) }, secName(s))));
     app.replaceChildren(
-      h('div', { class: 'examhead' }, h('div', { class: 'eh-title', text: exam.code || exam.title }), progressEl, exam.durationMin ? timerEl : '',
-        h('button', { class: 'btn btn-primary sm', type: 'button', onclick: onSubmitClick }, 'Nộp bài')),
-      exam.sections.length > 1 ? tabsEl : '', qnavEl, contentEl,
-      h('div', { class: 'bar' }, h('button', { class: 'btn btn-primary', type: 'button', onclick: onSubmitClick }, 'Nộp bài')));
-    renderTab();
-    if (exam.durationMin) {
-      const tick = () => {
-        const left = Math.max(0, Math.round((startAt + exam.durationMin * 60000 - Date.now()) / 1000));
-        timerEl.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
-        timerEl.classList.toggle('warn', left <= 300);
-        if (left === 0) { clearInterval(timerId); submit(true); }
-      };
-      tick(); timerId = setInterval(tick, 1000);
-    }
+      h('div', { class: 'examhead' },
+        h('div', { class: 'eh-row' }, h('div', { class: 'eh-title', text: exam.code || exam.title }), progressEl, timerEl, gridBtn, submitBtn),
+        exam.sections.length > 1 ? tabsEl : ''),
+      qnavEl, contentEl);
+    syncHead(); renderTab();
+    if (phase === 'review') { reviewWhy = ''; renderGrid(); }
+    tick(); timerId = setInterval(tick, 1000);
   }
   function showStart() {
     const nameIn = h('input', { type: 'text', placeholder: 'Nguyễn Văn A', autocomplete: 'name', value: student.name });
@@ -510,8 +583,9 @@ async function viewExam(level, id) {
       h('div', { class: 'panel form' }, h('h2', { text: exam.title }),
         h('ul', { class: 'info' },
           h('li', {}, 'Số câu: ', h('b', { text: total }), ` · Hệ ${exam.version || '2.0'}`),
-          exam.durationMin ? h('li', {}, 'Thời gian: ', h('b', { text: exam.durationMin + ' phút' }), ' (hết giờ hệ thống tự nộp bài)') : null,
-          h('li', { text: 'Có thể chuyển qua lại giữa các phần trước khi nộp. Bài làm được lưu tạm nếu lỡ tải lại trang.' }),
+          exam.durationMin ? h('li', {}, 'Thời gian: ', h('b', { text: exam.durationMin + ' phút' }), ' (hết giờ sẽ có thêm 5 phút xem lại rồi hệ thống tự nộp bài)') : null,
+          h('li', { text: 'Có thể chuyển qua lại giữa các phần bằng thanh Nghe – Đọc – Viết luôn hiển thị phía trên. Bài làm được lưu tạm nếu lỡ tải lại trang.' }),
+          h('li', { text: 'Bấm "Nộp bài" sẽ mở bảng xem lại (có thêm 5 phút) để kiểm tra câu chưa làm, rồi mới nộp chính thức.' }),
           hasAudio ? h('li', { text: 'Hãy đeo tai nghe để làm phần Nghe.' }) : null,
           Q.some(q => !isAuto(q)) ? h('li', { text: 'Đề có phần tự luận: giáo viên chấm riêng, điểm hiển thị chỉ gồm phần tự động.' }) : null),
         h('label', {}, 'Họ và tên', nameIn), h('label', {}, 'Lớp (không bắt buộc)', clsIn),
@@ -560,8 +634,11 @@ async function viewExam(level, id) {
     return { score, max, correct, auto, wrong, essays, per };
   }
   function onSubmitClick() {
+    if (phase === 'exam') enterReview(false); else finalSubmit();
+  }
+  function finalSubmit() {
     const left = total - Q.filter(q => answered(q.n)).length;
-    if (left > 0 && !confirm(`Bạn còn ${left} câu chưa làm. Vẫn nộp bài?`)) return;
+    if (left > 0 && !confirm(`Bạn còn ${left} câu chưa làm. Vẫn nộp bài chính thức?`)) return;
     submit(false);
   }
 
