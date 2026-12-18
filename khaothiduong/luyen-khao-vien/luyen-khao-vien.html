@@ -87,6 +87,14 @@ h1{margin:0 0 4px;font-size:clamp(24px,5vw,34px);font-weight:700}
 .audio audio{width:100%}.audio p{margin:6px 0 0;font-size:12px;color:var(--sub)}
 .bar{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--card);border:2px solid var(--gold);border-radius:99px;padding:10px 16px;margin-top:20px;box-shadow:0 8px 20px var(--shadow)}
 .btn.alt{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.nopy .py{display:none!important}
+.tools{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:6;display:flex;justify-content:flex-end;margin:-6px 0 6px}
+.tools .btn{margin:0;padding:7px 16px;font-size:13px;background:var(--card);box-shadow:0 4px 12px var(--shadow)}
+.chip.wd{width:auto;min-width:44px;height:auto;border-radius:22px;padding:8px 16px;font-weight:600;font-size:18px}
+.chip.wd b{color:var(--gold);margin-right:6px;font-size:13px}
+.opt.wide{flex:1 1 100%;text-align:left;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.opt.wide b{display:inline}
+.sel b{color:#fff!important}
 </style>
 </head>
 <body>
@@ -181,7 +189,7 @@ document.getElementById("modal").onclick=function(e){if(e.target.id==="modal")e.
 /* ===== ĐÁP ÁN PHẦN NGHE =====
    Nhập 10 chữ cái cho câu 1→10 của mỗi bài, ví dụ: 1:"BACABBCABA"
    Dùng dấu "-" cho câu chưa có đáp án. Để "" nếu chưa nhập bài đó. */
-var NGHE_KEY={1:"",2:"",3:"",4:"",5:"",6:"",7:"",8:"",9:"",10:"",11:"",12:"",13:"",14:"",15:""};
+var NGHE_KEY={1:"ACBCABABAC",2:"",3:"",4:"",5:"",6:"",7:"",8:"",9:"",10:"",11:"",12:"",13:"",14:"",15:""};
 var AUDIO_BASE="audio/hsk2/";   /* thư mục chứa file mp3 trên GitHub */
 function audioUrl(n){return AUDIO_BASE+"bai"+(n<10?"0":"")+n+".mp3"}
 var SPEC={},DATA={nghe:{},doc:{},viet:{}};
@@ -477,27 +485,37 @@ v2:[["小月是我的高（　）同学。","Xiǎoyuè shì wǒ de gāo zhōng t
 
 
 for(var _n=1;_n<=15;_n++)build(_n);
+var PY={on:true};
+try{if(localStorage.getItem('lkvPy')==='0')PY.on=false}catch(e){}
 var PRACTICE={has:function(s,n){return !!(DATA[s]&&DATA[s][n])}};
 var NAMES={nghe:"NGHE",doc:"ĐỌC",viet:"VIẾT"};
 function viewPractice(lv,s,n){
   var groups=DATA[s.id][n],ans={},done=false,all=[];
   crumbs.innerHTML='<a data-go="">Luyện Khảo Viện</a><span>›</span><a data-go="'+lv.id+'">HSK '+lv.n+'</a><span>›</span><a data-go="'+lv.id+'-'+s.id+'">'+s.vi+'</a><span>›</span><span>Bài '+n+'</span>';
-  var h='<h1>HSK '+lv.n+' · '+s.vi+' · '+n+'</h1>';
+  var h='<h1>HSK '+lv.n+' · '+s.vi+' · '+n+'</h1><div class="tools"><button class="btn alt" id="pyBtn"></button></div>';
   if(s.id==="nghe")h+='<div class="audio"><audio controls preload="none" src="'+audioUrl(n)+'"></audio><p id="aMsg">Nghe file âm thanh rồi chọn đáp án bên dưới. Mỗi câu nghe hai lần.</p></div>';
   groups.forEach(function(g){
     h+='<div class="ins"><b>'+g.zh+'</b><small>'+g.vi+'</small></div>';
-    if(g.bank){h+='<div class="bank">'+g.bank.map(function(o){return o.img?'<figure><img src="'+o.img+'" alt="'+o.k+'"><figcaption>'+o.k+'</figcaption></figure>':'<div class="bt"><b>'+o.k+'</b><span class="hz">'+o.hz+'</span>'+(o.ex?'<small> (ví dụ)</small>':'')+(o.py?'<span class="py">'+o.py+'</span>':'')+'</div>'}).join("")+'</div>'}
+    if(g.bank&&g.bank[0].img){h+='<div class="bank">'+g.bank.map(function(o){return o.img?'<figure><img src="'+o.img+'" alt="'+o.k+'"><figcaption>'+o.k+'</figcaption></figure>':'<div class="bt"><b>'+o.k+'</b><span class="hz">'+o.hz+'</span>'+(o.ex?'<small> (ví dụ)</small>':'')+(o.py?'<span class="py">'+o.py+'</span>':'')+'</div>'}).join("")+'</div>'}
     g.qs.forEach(function(q){
       all.push(q);
       h+='<div class="q" id="q'+q.n+'"><div class="qh"><span class="qn">'+q.n+'</span><div>'+(q.hz?'<span class="hz">'+q.hz+'</span>':'')+(q.py?'<span class="py">'+q.py+'</span>':'')+'</div></div>';
       if(q.fill)h+='<input class="fill" data-n="'+q.n+'" maxlength="2" autocomplete="off" aria-label="Câu '+q.n+'">';
       else if(q.opts)h+='<div class="opts">'+q.opts.map(function(o){return '<button class="opt" data-n="'+q.n+'" data-k="'+o.k+'"><b>'+o.k+'</b>'+(o.img?'<img src="'+o.img+'" alt="">':'<span class="hz">'+o.hz+'</span><span class="py">'+o.py+'</span>')+'</button>'}).join("")+'</div>';
+      else if(g.bank&&!g.bank[0].img){
+        var tx=g.bank.filter(function(o){return g.letters.indexOf(o.k)>=0});
+        if(tx.some(function(o){return o.hz.length>6}))h+='<div class="opts">'+tx.map(function(o){return '<button class="opt wide" data-n="'+q.n+'" data-k="'+o.k+'"><b>'+o.k+'</b><span class="hz">'+o.hz+'</span>'+(o.py?'<span class="py">'+o.py+'</span>':'')+'</button>'}).join("")+'</div>';
+        else h+='<div class="chips">'+tx.map(function(o){return '<button class="chip wd" data-n="'+q.n+'" data-k="'+o.k+'"><b>'+o.k+'</b>'+o.hz+'</button>'}).join("")+'</div>';
+      }
       else h+='<div class="chips">'+g.letters.split("").map(function(k){return '<button class="chip" data-n="'+q.n+'" data-k="'+k+'">'+k+'</button>'}).join("")+'</div>';
       h+='<div class="res" id="r'+q.n+'"></div></div>';
     });
   });
   h+='<div class="bar"><button class="btn" id="sub">Nộp bài</button><button class="btn alt" id="rst">Làm lại</button><span id="sum"></span></div>';
   app.innerHTML=h;
+  function pyApply(){document.body.classList.toggle("nopy",!PY.on);document.getElementById("pyBtn").textContent="拼音 Pinyin: "+(PY.on?"BẬT":"TẮT")}
+  pyApply();
+  document.getElementById("pyBtn").onclick=function(){PY.on=!PY.on;try{localStorage.setItem('lkvPy',PY.on?'1':'0')}catch(e){}pyApply()};
   var au=app.querySelector("audio");
   if(au)au.addEventListener("error",function(){document.getElementById("aMsg").textContent="Chưa tải được file nghe (đường dẫn: "+audioUrl(n)+")."});
   app.onclick=function(e){
